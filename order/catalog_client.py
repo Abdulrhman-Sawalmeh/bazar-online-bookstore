@@ -20,7 +20,8 @@ class CatalogClient:
         writing = method == "POST"
         try:
             response = requests.request(
-                method, self.base_url + path, json=payload, timeout=self.timeout
+                method, self.base_url + path, json=payload, timeout=self.timeout,
+                allow_redirects=False,
             )
         except requests.RequestException as exc:
             # A timed-out write may already have committed. Do not blindly retry it.
@@ -39,7 +40,7 @@ class CatalogClient:
                 or not isinstance(book.get("title"), str)
                 or not book["title"]
                 or type(book.get("quantity")) is not int
-                or book["quantity"] < 0
+                or not 0 <= book["quantity"] <= 2**63 - 1
                 or type(book.get("price")) is not int
                 or not 0 <= book["price"] <= 2**63 - 1
             ):
