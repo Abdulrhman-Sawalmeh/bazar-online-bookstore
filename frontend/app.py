@@ -1,0 +1,47 @@
+"""Public JSON API for the two-tier bookstore."""
+
+from flask import Flask, jsonify, request
+from werkzeug.exceptions import HTTPException
+
+from .config import Settings
+from .gateway import Gateway
+
+
+def create_app(settings=None, gateway=None):
+    app = Flask(__name__)
+    if gateway is None:
+        gateway = Gateway(settings if settings is not None else Settings.from_env())
+
+    def reply(operation, result):
+        body, status = result
+        app.logger.info("%s -> %d", operation, status)
+        return jsonify(body), status
+
+    def valid_id(item_id):
+        return 1 <= item_id <= 2**63 - 1
+
+    @app.get("/search/<path:topic>")
+    def search(topic):
+        return reply("search", gateway.search(topic))
+
+    @app.get("/info/<int:item_id>")
+    def info(item_id):
+        if not valid_id(item_id):
+            return jsonify(status="fail", reason="not_found"), 404
+        return reply("info", gateway.info(item_id))
+
+    @app.route("/purchase/<int:item_id>", methods=["POST", "PUT"])
+    def purchase(item_id):
+        if not valid_id(item_id):
+            return jsonify(status="fail", reason="not_found"), 404
+        return reply("purchase", gateway.purchase(item_id, request.method))
+
+    @app.get("/health")
+    def health():
+        return jsonify(status="ok", service="frontend")
+
+    @app.errorhandler(HTTPException)
+    def http_error(error):
+        return jsonify(status="error", reason=error.name.lower().replace(" ", "_")), error.code
+
+    return app
