@@ -1,0 +1,758 @@
+Bazar.com — Lab 1 actual verification output
+Source: https://github.com/Abdulrhman-Sawalmeh/bazar-online-bookstore/actions/runs/48416093115/job/148704456577
+Verified commit: 401cc0b39c4dbf8dca85616bc0a463e2716949c8
+Run date (UTC): 2026-12-09
+Environment: GitHub Actions Ubuntu, Python 3.12, Docker Compose
+This is the original Docker verification step log, including build, host HTTP responses, service logs and teardown. The pytest summary is reproduced verbatim below.
+
+PYTEST SUMMARY
+2026-12-09T22:04:10.5037189Z 69 passed in 4.92s
+
+DOCKER ACCEPTANCE OUTPUT
+2026-12-09T22:04:10.6453667Z Verification project: bazar-verify-1ef7d78c55
+2026-12-09T22:04:11.0560439Z  Image bazar-verify-1ef7d78c55-frontend Building 
+2026-12-09T22:04:11.0561172Z  Image bazar-verify-1ef7d78c55-catalog Building 
+2026-12-09T22:04:11.0561600Z  Image bazar-verify-1ef7d78c55-order Building 
+2026-12-09T22:04:11.1131841Z #1 [internal] load local bake definitions
+2026-12-09T22:04:11.3531806Z #1 reading from stdin 1.82kB done
+2026-12-09T22:04:11.3532237Z #1 DONE 0.0s
+2026-12-09T22:04:11.3532362Z 
+2026-12-09T22:04:11.3532518Z #2 [catalog internal] load build definition from Dockerfile
+2026-12-09T22:04:11.3532829Z #2 transferring dockerfile: 812B done
+2026-12-09T22:04:11.3533052Z #2 DONE 0.0s
+2026-12-09T22:04:11.3533147Z 
+2026-12-09T22:04:11.3533331Z #3 [frontend internal] load metadata for docker.io/library/python:3.12-slim
+2026-12-09T22:04:11.5399375Z #3 ...
+2026-12-09T22:04:11.5399827Z 
+2026-12-09T22:04:11.5400143Z #4 [auth] library/python:pull token for registry-1.docker.io
+2026-12-09T22:04:11.5401426Z #4 DONE 0.0s
+2026-12-09T22:04:11.6902809Z 
+2026-12-09T22:04:11.6903465Z #3 [frontend internal] load metadata for docker.io/library/python:3.12-slim
+2026-12-09T22:04:12.0887813Z #3 DONE 0.8s
+2026-12-09T22:04:12.0888258Z 
+2026-12-09T22:04:12.0888782Z #5 [order internal] load .dockerignore
+2026-12-09T22:04:12.0889265Z #5 transferring context: 218B done
+2026-12-09T22:04:12.0889597Z #5 DONE 0.0s
+2026-12-09T22:04:12.0889819Z 
+2026-12-09T22:04:12.0889966Z #6 [frontend internal] load build context
+2026-12-09T22:04:12.0890363Z #6 transferring context: 4.88kB done
+2026-12-09T22:04:12.0890698Z #6 DONE 0.0s
+2026-12-09T22:04:12.0890860Z 
+2026-12-09T22:04:12.0891001Z #7 [order internal] load build context
+2026-12-09T22:04:12.0891270Z #7 transferring context: 8.80kB done
+2026-12-09T22:04:12.0891477Z #7 DONE 0.0s
+2026-12-09T22:04:12.0891568Z 
+2026-12-09T22:04:12.0891663Z #8 [catalog internal] load build context
+2026-12-09T22:04:12.0891890Z #8 transferring context: 7.56kB done
+2026-12-09T22:04:12.0892311Z #8 DONE 0.0s
+2026-12-09T22:04:12.0892499Z 
+2026-12-09T22:04:12.0893027Z #9 [catalog 1/7] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+2026-12-09T22:04:12.0894159Z #9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+2026-12-09T22:04:12.0895051Z #9 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.1s done
+2026-12-09T22:04:12.2699241Z #9 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.1s done
+2026-12-09T22:04:12.2700167Z #9 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.2s done
+2026-12-09T22:04:12.2700918Z #9 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0B / 1.29MB 0.2s
+2026-12-09T22:04:12.2701673Z #9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.2s
+2026-12-09T22:04:12.4386082Z #9 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.2s done
+2026-12-09T22:04:12.4387930Z #9 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.2s done
+2026-12-09T22:04:12.4389118Z #9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.4s done
+2026-12-09T22:04:12.5914624Z #9 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.4s done
+2026-12-09T22:04:12.5915885Z #9 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+2026-12-09T22:04:12.9544487Z #9 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.5s done
+2026-12-09T22:04:13.1615343Z #9 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.5s done
+2026-12-09T22:04:13.1616566Z #9 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.1s done
+2026-12-09T22:04:13.1617359Z #9 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+2026-12-09T22:04:13.2687788Z #9 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.3s done
+2026-12-09T22:04:13.4256945Z #9 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.3s done
+2026-12-09T22:04:13.4257610Z #9 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 done
+2026-12-09T22:04:13.4257975Z #9 DONE 1.3s
+2026-12-09T22:04:13.4258081Z 
+2026-12-09T22:04:13.4258184Z #10 [catalog 2/7] WORKDIR /app
+2026-12-09T22:04:14.3724916Z #10 DONE 0.9s
+2026-12-09T22:04:14.3725365Z 
+2026-12-09T22:04:14.3725684Z #11 [frontend 3/7] COPY requirements.txt .
+2026-12-09T22:04:14.3726151Z #11 DONE 0.0s
+2026-12-09T22:04:14.3726293Z 
+2026-12-09T22:04:14.3726439Z #12 [catalog 3/7] COPY requirements.txt .
+2026-12-09T22:04:14.3726781Z #12 CACHED
+2026-12-09T22:04:14.3726910Z 
+2026-12-09T22:04:14.3727047Z #13 [order 3/7] COPY requirements.txt .
+2026-12-09T22:04:14.3727370Z #13 CACHED
+2026-12-09T22:04:14.3727541Z 
+2026-12-09T22:04:14.3727785Z #14 [order 4/7] RUN pip install --no-cache-dir -r requirements.txt
+2026-12-09T22:04:15.8573239Z #14 1.568 Collecting Flask<4,>=3.1 (from -r requirements.txt (line 1))
+2026-12-09T22:04:15.8573947Z #14 1.584   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+2026-12-09T22:04:15.8574601Z #14 1.606 Collecting requests<3,>=2.32.4 (from -r requirements.txt (line 2))
+2026-12-09T22:04:15.8575260Z #14 1.609   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-09T22:04:15.8575889Z #14 1.632 Collecting pytest<9,>=8.4 (from -r requirements.txt (line 3))
+2026-12-09T22:04:15.8576490Z #14 1.635   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+2026-12-09T22:04:15.9850631Z #14 1.643 Collecting blinker>=1.9.0 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:15.9851434Z #14 1.646   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+2026-12-09T22:04:15.9852391Z #14 1.657 Collecting click>=8.1.3 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:15.9853116Z #14 1.660   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-09T22:04:15.9853821Z #14 1.667 Collecting itsdangerous>=2.2.0 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:15.9854556Z #14 1.670   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-12-09T22:04:15.9855251Z #14 1.679 Collecting jinja2>=3.1.2 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:15.9855910Z #14 1.682   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-09T22:04:15.9856605Z #14 1.716 Collecting markupsafe>=2.1.1 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:15.9857600Z #14 1.719   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-09T22:04:15.9858559Z #14 1.732 Collecting werkzeug>=3.1.0 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:15.9859536Z #14 1.735   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+2026-12-09T22:04:16.0922772Z #14 1.843 Collecting charset_normalizer<4,>=2 (from requests<3,>=2.32.4->-r requirements.txt (line 2))
+2026-12-09T22:04:16.0923824Z #14 1.846   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-09T22:04:16.0924443Z #14 1.858 Collecting idna<4,>=2.5 (from requests<3,>=2.32.4->-r requirements.txt (line 2))
+2026-12-09T22:04:16.0924856Z #14 1.861   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T22:04:16.1928569Z #14 1.880 Collecting urllib3<3,>=1.26 (from requests<3,>=2.32.4->-r requirements.txt (line 2))
+2026-12-09T22:04:16.1929232Z #14 1.884   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T22:04:16.1929764Z #14 1.898 Collecting certifi>=2023.5.7 (from requests<3,>=2.32.4->-r requirements.txt (line 2))
+2026-12-09T22:04:16.1930220Z #14 1.901   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T22:04:16.1930681Z #14 1.908 Collecting iniconfig>=1 (from pytest<9,>=8.4->-r requirements.txt (line 3))
+2026-12-09T22:04:16.1931111Z #14 1.911   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-09T22:04:16.1931525Z #14 1.922 Collecting packaging>=20 (from pytest<9,>=8.4->-r requirements.txt (line 3))
+2026-12-09T22:04:16.1931922Z #14 1.925   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-09T22:04:16.1934308Z #14 1.935 Collecting pluggy<2,>=1.5 (from pytest<9,>=8.4->-r requirements.txt (line 3))
+2026-12-09T22:04:16.1934876Z #14 1.938   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-09T22:04:16.1935288Z #14 1.950 Collecting pygments>=2.7.2 (from pytest<9,>=8.4->-r requirements.txt (line 3))
+2026-12-09T22:04:16.1935689Z #14 1.953   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T22:04:16.1936041Z #14 1.966 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+2026-12-09T22:04:16.1936363Z #14 1.970 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-09T22:04:16.3096155Z #14 1.974 Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+2026-12-09T22:04:16.3097006Z #14 1.979 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+2026-12-09T22:04:16.3097982Z #14 1.983 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T22:04:16.3099074Z #14 1.986 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-09T22:04:16.3100081Z #14 1.989 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-09T22:04:16.3100757Z #14 1.992 Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T22:04:16.3101422Z #14 1.995 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-09T22:04:16.3102296Z #14 1.998 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-12-09T22:04:16.3103150Z #14 2.001 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-09T22:04:16.3104147Z #14 2.004 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-09T22:04:16.3105176Z #14 2.008 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-09T22:04:16.3105859Z #14 2.011 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-09T22:04:16.3106535Z #14 2.014 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-09T22:04:16.3107630Z #14 2.019    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 360.3 MB/s eta 0:00:00
+2026-12-09T22:04:16.3108384Z #14 2.023 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T22:04:16.3109077Z #14 2.027 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+2026-12-09T22:04:16.3110443Z #14 2.069 Installing collected packages: urllib3, pygments, pluggy, packaging, markupsafe, itsdangerous, iniconfig, idna, click, charset_normalizer, certifi, blinker, werkzeug, requests, pytest, jinja2, Flask
+2026-12-09T22:04:18.0250777Z #14 3.803 Successfully installed Flask-3.1.3 blinker-1.9.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 idna-3.21 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-8.4.2 requests-2.34.2 urllib3-2.8.0 werkzeug-3.1.9
+2026-12-09T22:04:18.1350284Z #14 ...
+2026-12-09T22:04:18.1350801Z 
+2026-12-09T22:04:18.1351262Z #15 [catalog 4/7] RUN pip install --no-cache-dir -r requirements.txt
+2026-12-09T22:04:18.1352465Z #15 1.319 Collecting Flask<4,>=3.1 (from -r requirements.txt (line 1))
+2026-12-09T22:04:18.1354365Z #15 1.353   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+2026-12-09T22:04:18.1355064Z #15 1.391 Collecting requests<3,>=2.32.4 (from -r requirements.txt (line 2))
+2026-12-09T22:04:18.1355704Z #15 1.395   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-09T22:04:18.1356316Z #15 1.436 Collecting pytest<9,>=8.4 (from -r requirements.txt (line 3))
+2026-12-09T22:04:18.1356905Z #15 1.439   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+2026-12-09T22:04:18.1357542Z #15 1.456 Collecting blinker>=1.9.0 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:18.1358014Z #15 1.459   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+2026-12-09T22:04:18.1358523Z #15 1.481 Collecting click>=8.1.3 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:18.1358901Z #15 1.485   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-09T22:04:18.1359367Z #15 1.498 Collecting itsdangerous>=2.2.0 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:18.1359828Z #15 1.502   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-12-09T22:04:18.1360233Z #15 1.521 Collecting jinja2>=3.1.2 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:18.1360859Z #15 1.524   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-09T22:04:18.1361456Z #15 1.580 Collecting markupsafe>=2.1.1 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:18.1362442Z #15 1.584   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-09T22:04:18.1363307Z #15 1.606 Collecting werkzeug>=3.1.0 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:18.1363910Z #15 1.609   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+2026-12-09T22:04:18.1364555Z #15 1.763 Collecting charset_normalizer<4,>=2 (from requests<3,>=2.32.4->-r requirements.txt (line 2))
+2026-12-09T22:04:18.1365419Z #15 1.768   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-09T22:04:18.1366269Z #15 1.791 Collecting idna<4,>=2.5 (from requests<3,>=2.32.4->-r requirements.txt (line 2))
+2026-12-09T22:04:18.1366888Z #15 1.797   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T22:04:18.1367460Z #15 1.826 Collecting urllib3<3,>=1.26 (from requests<3,>=2.32.4->-r requirements.txt (line 2))
+2026-12-09T22:04:18.1368117Z #15 1.829   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T22:04:18.1368761Z #15 1.856 Collecting certifi>=2023.5.7 (from requests<3,>=2.32.4->-r requirements.txt (line 2))
+2026-12-09T22:04:18.1369416Z #15 1.859   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T22:04:18.1369829Z #15 1.874 Collecting iniconfig>=1 (from pytest<9,>=8.4->-r requirements.txt (line 3))
+2026-12-09T22:04:18.1370397Z #15 1.876   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-09T22:04:18.1370862Z #15 1.896 Collecting packaging>=20 (from pytest<9,>=8.4->-r requirements.txt (line 3))
+2026-12-09T22:04:18.1371321Z #15 1.900   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-09T22:04:18.1371811Z #15 1.916 Collecting pluggy<2,>=1.5 (from pytest<9,>=8.4->-r requirements.txt (line 3))
+2026-12-09T22:04:18.1372847Z #15 1.919   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-09T22:04:18.1373588Z #15 1.940 Collecting pygments>=2.7.2 (from pytest<9,>=8.4->-r requirements.txt (line 3))
+2026-12-09T22:04:18.1374734Z #15 1.943   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T22:04:18.1375273Z #15 1.959 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+2026-12-09T22:04:18.1375746Z #15 1.963 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-09T22:04:18.1376236Z #15 1.967 Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+2026-12-09T22:04:18.1376743Z #15 1.971 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+2026-12-09T22:04:18.1377267Z #15 1.974 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T22:04:18.1378075Z #15 1.978 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-09T22:04:18.1378885Z #15 1.982 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-09T22:04:18.1379349Z #15 1.985 Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T22:04:18.1379844Z #15 1.989 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-09T22:04:18.1380363Z #15 1.991 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-12-09T22:04:18.1380913Z #15 1.995 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-09T22:04:18.1381678Z #15 1.999 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-09T22:04:18.1382587Z #15 2.002 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-09T22:04:18.1383077Z #15 2.005 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-09T22:04:18.1383563Z #15 2.009 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-09T22:04:18.1384367Z #15 2.014    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 338.3 MB/s eta 0:00:00
+2026-12-09T22:04:18.1384896Z #15 2.018 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T22:04:18.1385357Z #15 2.021 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+2026-12-09T22:04:18.1386486Z #15 2.055 Installing collected packages: urllib3, pygments, pluggy, packaging, markupsafe, itsdangerous, iniconfig, idna, click, charset_normalizer, certifi, blinker, werkzeug, requests, pytest, jinja2, Flask
+2026-12-09T22:04:18.1388959Z #15 3.328 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-12-09T22:04:18.1392920Z #15 3.329 Successfully installed Flask-3.1.3 blinker-1.9.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 idna-3.21 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-8.4.2 requests-2.34.2 urllib3-2.8.0 werkzeug-3.1.9
+2026-12-09T22:04:18.1395348Z #15 3.377 
+2026-12-09T22:04:18.1396642Z #15 3.377 [notice] A new release of pip is available: 25.0.1 -> 26.3
+2026-12-09T22:04:18.1397183Z #15 3.377 [notice] To update, run: pip install --upgrade pip
+2026-12-09T22:04:18.1398586Z #15 DONE 3.9s
+2026-12-09T22:04:18.1398747Z 
+2026-12-09T22:04:18.1399913Z #14 [order 4/7] RUN pip install --no-cache-dir -r requirements.txt
+2026-12-09T22:04:18.1404762Z #14 3.803 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-12-09T22:04:18.1407923Z #14 3.862 
+2026-12-09T22:04:18.1408407Z #14 3.862 [notice] A new release of pip is available: 25.0.1 -> 26.3
+2026-12-09T22:04:18.1409126Z #14 3.862 [notice] To update, run: pip install --upgrade pip
+2026-12-09T22:04:18.3755566Z #14 DONE 4.0s
+2026-12-09T22:04:18.3756156Z 
+2026-12-09T22:04:18.3756582Z #16 [frontend 4/7] RUN pip install --no-cache-dir -r requirements.txt
+2026-12-09T22:04:18.3757702Z #16 1.430 Collecting Flask<4,>=3.1 (from -r requirements.txt (line 1))
+2026-12-09T22:04:18.3758724Z #16 1.467   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+2026-12-09T22:04:18.3759641Z #16 1.492 Collecting requests<3,>=2.32.4 (from -r requirements.txt (line 2))
+2026-12-09T22:04:18.3760343Z #16 1.504   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-09T22:04:18.3760995Z #16 1.533 Collecting pytest<9,>=8.4 (from -r requirements.txt (line 3))
+2026-12-09T22:04:18.3761595Z #16 1.543   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+2026-12-09T22:04:18.3762407Z #16 1.553 Collecting blinker>=1.9.0 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:18.3763061Z #16 1.569   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+2026-12-09T22:04:18.3769198Z #16 1.582 Collecting click>=8.1.3 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:18.3770305Z #16 1.591   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-09T22:04:18.3771064Z #16 1.600 Collecting itsdangerous>=2.2.0 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:18.3771824Z #16 1.609   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-12-09T22:04:18.3772706Z #16 1.619 Collecting jinja2>=3.1.2 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:18.3773325Z #16 1.628   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-09T22:04:18.3773971Z #16 1.679 Collecting markupsafe>=2.1.1 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:18.3774995Z #16 1.690   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-09T22:04:18.3775954Z #16 1.710 Collecting werkzeug>=3.1.0 (from Flask<4,>=3.1->-r requirements.txt (line 1))
+2026-12-09T22:04:18.3776612Z #16 1.720   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+2026-12-09T22:04:18.3777404Z #16 1.861 Collecting charset_normalizer<4,>=2 (from requests<3,>=2.32.4->-r requirements.txt (line 2))
+2026-12-09T22:04:18.3778589Z #16 1.871   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-09T22:04:18.3779619Z #16 1.894 Collecting idna<4,>=2.5 (from requests<3,>=2.32.4->-r requirements.txt (line 2))
+2026-12-09T22:04:18.3780278Z #16 1.903   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T22:04:18.3780918Z #16 1.925 Collecting urllib3<3,>=1.26 (from requests<3,>=2.32.4->-r requirements.txt (line 2))
+2026-12-09T22:04:18.3781481Z #16 1.935   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T22:04:18.3782319Z #16 1.955 Collecting certifi>=2023.5.7 (from requests<3,>=2.32.4->-r requirements.txt (line 2))
+2026-12-09T22:04:18.3782997Z #16 1.964   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T22:04:18.3783624Z #16 1.972 Collecting iniconfig>=1 (from pytest<9,>=8.4->-r requirements.txt (line 3))
+2026-12-09T22:04:18.3784272Z #16 1.981   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-09T22:04:18.3784919Z #16 1.994 Collecting packaging>=20 (from pytest<9,>=8.4->-r requirements.txt (line 3))
+2026-12-09T22:04:18.3785568Z #16 2.003   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-09T22:04:18.3786203Z #16 2.011 Collecting pluggy<2,>=1.5 (from pytest<9,>=8.4->-r requirements.txt (line 3))
+2026-12-09T22:04:18.3786823Z #16 2.020   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-09T22:04:18.3787470Z #16 2.037 Collecting pygments>=2.7.2 (from pytest<9,>=8.4->-r requirements.txt (line 3))
+2026-12-09T22:04:18.3788111Z #16 2.047   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T22:04:18.3788692Z #16 2.070 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+2026-12-09T22:04:18.3789205Z #16 2.088 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-09T22:04:18.3789723Z #16 2.098 Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+2026-12-09T22:04:18.3794657Z #16 2.118 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+2026-12-09T22:04:18.3795218Z #16 2.128 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T22:04:18.3796093Z #16 2.138 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-09T22:04:18.3796910Z #16 2.148 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-09T22:04:18.3797374Z #16 2.159 Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T22:04:18.3797846Z #16 2.168 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-09T22:04:18.3798372Z #16 2.178 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-12-09T22:04:18.3798879Z #16 2.187 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-09T22:04:18.3799659Z #16 2.198 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-09T22:04:18.3800460Z #16 2.207 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-09T22:04:18.3800952Z #16 2.218 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-09T22:04:18.3801459Z #16 2.228 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-09T22:04:18.3802454Z #16 2.242    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 92.8 MB/s eta 0:00:00
+2026-12-09T22:04:18.3803010Z #16 2.252 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T22:04:18.3803548Z #16 2.262 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+2026-12-09T22:04:18.3804759Z #16 2.310 Installing collected packages: urllib3, pygments, pluggy, packaging, markupsafe, itsdangerous, iniconfig, idna, click, charset_normalizer, certifi, blinker, werkzeug, requests, pytest, jinja2, Flask
+2026-12-09T22:04:18.3805793Z #16 ...
+2026-12-09T22:04:18.3805934Z 
+2026-12-09T22:04:18.3806287Z #17 [catalog 5/7] RUN test "catalog" = catalog || test "catalog" = order || test "catalog" = frontend
+2026-12-09T22:04:18.3806859Z #17 DONE 0.2s
+2026-12-09T22:04:18.4838636Z 
+2026-12-09T22:04:18.4841587Z #18 [catalog 6/7] COPY catalog/ /app/catalog/
+2026-12-09T22:04:18.4847194Z #18 DONE 0.0s
+2026-12-09T22:04:18.4848173Z 
+2026-12-09T22:04:18.4848664Z #19 [order 5/7] RUN test "order" = catalog || test "order" = order || test "order" = frontend
+2026-12-09T22:04:18.4853467Z #19 DONE 0.3s
+2026-12-09T22:04:18.4854543Z 
+2026-12-09T22:04:18.4854962Z #16 [frontend 4/7] RUN pip install --no-cache-dir -r requirements.txt
+2026-12-09T22:04:18.4859784Z #16 4.229 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+2026-12-09T22:04:18.4864015Z #16 4.229 Successfully installed Flask-3.1.3 blinker-1.9.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 idna-3.21 iniconfig-2.3.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-8.4.2 requests-2.34.2 urllib3-2.8.0 werkzeug-3.1.9
+2026-12-09T22:04:18.6334899Z #16 ...
+2026-12-09T22:04:18.6336687Z 
+2026-12-09T22:04:18.6337173Z #20 [order 6/7] COPY order/ /app/order/
+2026-12-09T22:04:18.6337782Z #20 DONE 0.0s
+2026-12-09T22:04:18.6338091Z 
+2026-12-09T22:04:18.6339093Z #21 [catalog 7/7] RUN groupadd --gid 10001 bookstore     && useradd --uid 10001 --gid bookstore --no-create-home bookstore     && mkdir -p /data     && chown bookstore:bookstore /data
+2026-12-09T22:04:18.6341277Z #21 DONE 0.2s
+2026-12-09T22:04:18.6341706Z 
+2026-12-09T22:04:18.6342726Z #16 [frontend 4/7] RUN pip install --no-cache-dir -r requirements.txt
+2026-12-09T22:04:18.6343723Z #16 4.335 
+2026-12-09T22:04:18.6344273Z #16 4.335 [notice] A new release of pip is available: 25.0.1 -> 26.3
+2026-12-09T22:04:18.6344981Z #16 4.335 [notice] To update, run: pip install --upgrade pip
+2026-12-09T22:04:18.7501659Z #16 DONE 4.5s
+2026-12-09T22:04:18.7535324Z 
+2026-12-09T22:04:18.7566350Z #22 [order 7/7] RUN groupadd --gid 10001 bookstore     && useradd --uid 10001 --gid bookstore --no-create-home bookstore     && mkdir -p /data     && chown bookstore:bookstore /data
+2026-12-09T22:04:18.7567814Z #22 DONE 0.2s
+2026-12-09T22:04:18.7568408Z 
+2026-12-09T22:04:18.7568943Z #23 [frontend 5/7] RUN test "frontend" = catalog || test "frontend" = order || test "frontend" = frontend
+2026-12-09T22:04:18.9377875Z #23 DONE 0.2s
+2026-12-09T22:04:18.9378637Z 
+2026-12-09T22:04:18.9378954Z #24 [order] exporting to image
+2026-12-09T22:04:18.9379431Z #24 exporting layers
+2026-12-09T22:04:19.1065243Z #24 ...
+2026-12-09T22:04:19.1065931Z 
+2026-12-09T22:04:19.1066251Z #25 [frontend 6/7] COPY frontend/ /app/frontend/
+2026-12-09T22:04:19.1066791Z #25 DONE 0.0s
+2026-12-09T22:04:19.1536533Z 
+2026-12-09T22:04:19.1538116Z #26 [frontend 7/7] RUN groupadd --gid 10001 bookstore     && useradd --uid 10001 --gid bookstore --no-create-home bookstore     && mkdir -p /data     && chown bookstore:bookstore /data
+2026-12-09T22:04:19.1539357Z #26 DONE 0.2s
+2026-12-09T22:04:19.1564186Z 
+2026-12-09T22:04:19.1564350Z #27 [catalog] exporting to image
+2026-12-09T22:04:19.6106938Z #27 exporting layers 1.0s done
+2026-12-09T22:04:19.7132802Z #27 exporting manifest sha256:2d415b7baf0d671ca627cf15500dad52c373f8b03021d1381cb3a209f0c31c9a done
+2026-12-09T22:04:19.7133786Z #27 exporting config sha256:27f51d1c4000c286486405ee85b37ed679259bee4a88c4c035cc7a32280942d5 done
+2026-12-09T22:04:19.7134724Z #27 exporting attestation manifest sha256:e60ab98e3aa57915613824e33652591844e84e68f5507f433863f1cf9d207964 done
+2026-12-09T22:04:19.7135689Z #27 exporting manifest list sha256:1433bb91858aed1e21b6de6ff6c3bcd26598cbfc2170b93a194d761083899eb2 done
+2026-12-09T22:04:19.7136483Z #27 naming to docker.io/library/bazar-verify-1ef7d78c55-catalog:latest done
+2026-12-09T22:04:19.7137121Z #27 unpacking to docker.io/library/bazar-verify-1ef7d78c55-catalog:latest
+2026-12-09T22:04:19.9632647Z #27 unpacking to docker.io/library/bazar-verify-1ef7d78c55-catalog:latest 0.3s done
+2026-12-09T22:04:20.0722829Z #27 DONE 1.3s
+2026-12-09T22:04:20.0723061Z 
+2026-12-09T22:04:20.0723203Z #24 [order] exporting to image
+2026-12-09T22:04:20.0723577Z #24 exporting layers 1.0s done
+2026-12-09T22:04:20.0724224Z #24 exporting manifest sha256:14b4e98a266d7d0216f438cd414716c2e3ce7bd7f204143dbd5bc81ecbf13474 done
+2026-12-09T22:04:20.0725131Z #24 exporting config sha256:e40de273f4a225f0a24df3275fb92732c51491a219b3f948736450b61c331b6a done
+2026-12-09T22:04:20.0725995Z #24 exporting attestation manifest sha256:b7f5c585a7a9cefe39a3d1d5d1a7ddb4f8ce06c156828c94e3a040340d05fac0 done
+2026-12-09T22:04:20.0726631Z #24 exporting manifest list sha256:cef3dbda8cdf8c11e7b3a92378050b50c7b4843b317e442a98c565a6f14f1f63 done
+2026-12-09T22:04:20.0727416Z #24 naming to docker.io/library/bazar-verify-1ef7d78c55-order:latest done
+2026-12-09T22:04:20.0728024Z #24 unpacking to docker.io/library/bazar-verify-1ef7d78c55-order:latest
+2026-12-09T22:04:20.2898926Z #24 unpacking to docker.io/library/bazar-verify-1ef7d78c55-order:latest 0.3s done
+2026-12-09T22:04:20.2899535Z #24 DONE 1.3s
+2026-12-09T22:04:20.2899692Z 
+2026-12-09T22:04:20.2899871Z #28 [catalog] resolving provenance for metadata file
+2026-12-09T22:04:20.2900265Z #28 DONE 0.0s
+2026-12-09T22:04:20.2900419Z 
+2026-12-09T22:04:20.2900580Z #29 [order] resolving provenance for metadata file
+2026-12-09T22:04:20.2900950Z #29 DONE 0.0s
+2026-12-09T22:04:20.2901095Z 
+2026-12-09T22:04:20.2901226Z #30 [frontend] exporting to image
+2026-12-09T22:04:20.2901561Z #30 exporting layers 0.9s done
+2026-12-09T22:04:20.2902339Z #30 exporting manifest sha256:e6d834596f1a9153b92a16ce47c9bf98ce5e2c874481874b3c4ba9fd61ff6b9a 0.0s done
+2026-12-09T22:04:20.2903228Z #30 exporting config sha256:d7c5ec89d1170915e0584ccc289e5eb5cb7fea658a6886738871f0dea0716185 done
+2026-12-09T22:04:20.2904176Z #30 exporting attestation manifest sha256:a478c7b9bf1bfbca3501a236202e9302c4baf6bf31ee34efd0c093e47de60833 done
+2026-12-09T22:04:20.2905161Z #30 exporting manifest list sha256:6271d9014d8fc33b8e49b7525977a742f144eec4c799274d93e9c20e53856d74 done
+2026-12-09T22:04:20.2906383Z #30 naming to docker.io/library/bazar-verify-1ef7d78c55-frontend:latest done
+2026-12-09T22:04:20.2906838Z #30 unpacking to docker.io/library/bazar-verify-1ef7d78c55-frontend:latest
+2026-12-09T22:04:20.3268226Z #30 unpacking to docker.io/library/bazar-verify-1ef7d78c55-frontend:latest 0.2s done
+2026-12-09T22:04:20.3878155Z #30 DONE 1.2s
+2026-12-09T22:04:20.3878312Z 
+2026-12-09T22:04:20.3878464Z #31 [frontend] resolving provenance for metadata file
+2026-12-09T22:04:20.3878813Z #31 DONE 0.0s
+2026-12-09T22:04:20.3879048Z  Image bazar-verify-1ef7d78c55-frontend Built 
+2026-12-09T22:04:20.3879341Z  Image bazar-verify-1ef7d78c55-catalog Built 
+2026-12-09T22:04:20.3879600Z  Image bazar-verify-1ef7d78c55-order Built 
+2026-12-09T22:04:20.3897462Z  Network bazar-verify-1ef7d78c55_default Creating 
+2026-12-09T22:04:20.4142710Z  Network bazar-verify-1ef7d78c55_default Created 
+2026-12-09T22:04:20.4146309Z  Volume bazar-verify-1ef7d78c55_order_data Creating 
+2026-12-09T22:04:20.4155301Z  Volume bazar-verify-1ef7d78c55_order_data Created 
+2026-12-09T22:04:20.4158351Z  Volume bazar-verify-1ef7d78c55_catalog_data Creating 
+2026-12-09T22:04:20.4164605Z  Volume bazar-verify-1ef7d78c55_catalog_data Created 
+2026-12-09T22:04:20.4176534Z  Container bazar-verify-1ef7d78c55-catalog-1 Creating 
+2026-12-09T22:04:20.8304059Z  Container bazar-verify-1ef7d78c55-catalog-1 Created 
+2026-12-09T22:04:20.8304455Z  Container bazar-verify-1ef7d78c55-order-1 Creating 
+2026-12-09T22:04:20.8531265Z  Container bazar-verify-1ef7d78c55-order-1 Created 
+2026-12-09T22:04:20.8531814Z  Container bazar-verify-1ef7d78c55-frontend-1 Creating 
+2026-12-09T22:04:20.8751837Z  Container bazar-verify-1ef7d78c55-frontend-1 Created 
+2026-12-09T22:04:20.8938582Z  Container bazar-verify-1ef7d78c55-catalog-1 Starting 
+2026-12-09T22:04:21.0455549Z  Container bazar-verify-1ef7d78c55-catalog-1 Started 
+2026-12-09T22:04:21.0456421Z  Container bazar-verify-1ef7d78c55-catalog-1 Waiting 
+2026-12-09T22:04:26.5477386Z  Container bazar-verify-1ef7d78c55-catalog-1 Healthy 
+2026-12-09T22:04:26.5478033Z  Container bazar-verify-1ef7d78c55-order-1 Starting 
+2026-12-09T22:04:26.6608541Z  Container bazar-verify-1ef7d78c55-order-1 Started 
+2026-12-09T22:04:26.6609170Z  Container bazar-verify-1ef7d78c55-catalog-1 Waiting 
+2026-12-09T22:04:26.6609819Z  Container bazar-verify-1ef7d78c55-order-1 Waiting 
+2026-12-09T22:04:27.1622899Z  Container bazar-verify-1ef7d78c55-catalog-1 Healthy 
+2026-12-09T22:04:32.1617872Z  Container bazar-verify-1ef7d78c55-order-1 Healthy 
+2026-12-09T22:04:32.1618272Z  Container bazar-verify-1ef7d78c55-frontend-1 Starting 
+2026-12-09T22:04:32.2755207Z  Container bazar-verify-1ef7d78c55-frontend-1 Started 
+2026-12-09T22:04:32.2755591Z  Container bazar-verify-1ef7d78c55-order-1 Waiting 
+2026-12-09T22:04:32.2755914Z  Container bazar-verify-1ef7d78c55-frontend-1 Waiting 
+2026-12-09T22:04:32.2756222Z  Container bazar-verify-1ef7d78c55-catalog-1 Waiting 
+2026-12-09T22:04:32.7770126Z  Container bazar-verify-1ef7d78c55-order-1 Healthy 
+2026-12-09T22:04:32.7770538Z  Container bazar-verify-1ef7d78c55-catalog-1 Healthy 
+2026-12-09T22:04:37.7767283Z  Container bazar-verify-1ef7d78c55-frontend-1 Healthy 
+2026-12-09T22:04:37.8656924Z NAME                                 IMAGE                              COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+2026-12-09T22:04:37.8658118Z bazar-verify-1ef7d78c55-catalog-1    bazar-verify-1ef7d78c55-catalog    "sh -c 'exec python …"   catalog    17 seconds ago   Up 16 seconds (healthy)   127.0.0.1:5001->5001/tcp
+2026-12-09T22:04:37.8659143Z bazar-verify-1ef7d78c55-frontend-1   bazar-verify-1ef7d78c55-frontend   "sh -c 'exec python …"   frontend   17 seconds ago   Up 5 seconds (healthy)    127.0.0.1:5000->5000/tcp
+2026-12-09T22:04:37.8660107Z bazar-verify-1ef7d78c55-order-1      bazar-verify-1ef7d78c55-order      "sh -c 'exec python …"   order      17 seconds ago   Up 11 seconds (healthy)   127.0.0.1:5002->5002/tcp
+2026-12-09T22:04:37.8728430Z GET http://127.0.0.1:5000/health -> 200
+2026-12-09T22:04:37.8729387Z {
+2026-12-09T22:04:37.8729608Z   "service": "frontend",
+2026-12-09T22:04:37.8729828Z   "status": "ok"
+2026-12-09T22:04:37.8730014Z }
+2026-12-09T22:04:37.8730182Z PASS: frontend healthy
+2026-12-09T22:04:37.8749464Z GET http://127.0.0.1:5001/health -> 200
+2026-12-09T22:04:37.8755666Z {
+2026-12-09T22:04:37.8755937Z   "service": "catalog",
+2026-12-09T22:04:37.8756231Z   "status": "ok"
+2026-12-09T22:04:37.8756498Z }
+2026-12-09T22:04:37.8756719Z PASS: catalog healthy
+2026-12-09T22:04:37.8769185Z GET http://127.0.0.1:5002/health -> 200
+2026-12-09T22:04:37.8770444Z {
+2026-12-09T22:04:37.8770903Z   "service": "order",
+2026-12-09T22:04:37.8771219Z   "status": "ok"
+2026-12-09T22:04:37.8771490Z }
+2026-12-09T22:04:37.8771736Z PASS: order healthy
+2026-12-09T22:04:37.8864367Z GET http://127.0.0.1:5000/search/distributed%20systems -> 200
+2026-12-09T22:04:37.8864848Z [
+2026-12-09T22:04:37.8865007Z   {
+2026-12-09T22:04:37.8865190Z     "id": 1,
+2026-12-09T22:04:37.8865446Z     "title": "How to get a good grade in DOS in 40 minutes a day"
+2026-12-09T22:04:37.8865725Z   },
+2026-12-09T22:04:37.8865884Z   {
+2026-12-09T22:04:37.8866036Z     "id": 2,
+2026-12-09T22:04:37.8866217Z     "title": "RPCs for Noobs"
+2026-12-09T22:04:37.8866505Z   }
+2026-12-09T22:04:37.8866657Z ]
+2026-12-09T22:04:37.8901701Z GET http://127.0.0.1:5000/search/undergraduate%20school -> 200
+2026-12-09T22:04:37.8902522Z [
+2026-12-09T22:04:37.8902975Z   {
+2026-12-09T22:04:37.8903391Z     "id": 3,
+2026-12-09T22:04:37.8903670Z     "title": "Xen and the Art of Surviving Undergraduate School"
+2026-12-09T22:04:37.8903955Z   },
+2026-12-09T22:04:37.8904107Z   {
+2026-12-09T22:04:37.8904256Z     "id": 4,
+2026-12-09T22:04:37.8904456Z     "title": "Cooking for the Impatient Undergrad"
+2026-12-09T22:04:37.8904695Z   }
+2026-12-09T22:04:37.8904844Z ]
+2026-12-09T22:04:37.8905008Z PASS: four required books
+2026-12-09T22:04:37.8936520Z GET http://127.0.0.1:5000/search/unknown -> 200
+2026-12-09T22:04:37.8937273Z []
+2026-12-09T22:04:37.8937684Z PASS: unknown topic
+2026-12-09T22:04:37.8971806Z GET http://127.0.0.1:5000/info/2 -> 200
+2026-12-09T22:04:37.8972639Z {
+2026-12-09T22:04:37.8972978Z   "price": 50,
+2026-12-09T22:04:37.8973351Z   "quantity": 5,
+2026-12-09T22:04:37.8973632Z   "title": "RPCs for Noobs"
+2026-12-09T22:04:37.8973927Z }
+2026-12-09T22:04:37.8974165Z PASS: initial book details
+2026-12-09T22:04:37.9108987Z POST http://127.0.0.1:5000/purchase/2 -> 200
+2026-12-09T22:04:37.9110082Z {
+2026-12-09T22:04:37.9110508Z   "item_id": 2,
+2026-12-09T22:04:37.9110746Z   "message": "bought book RPCs for Noobs",
+2026-12-09T22:04:37.9111041Z   "order_id": "7335e5f5-bf8c-40dc-a965-60a2edba57b7",
+2026-12-09T22:04:37.9111305Z   "price": 50,
+2026-12-09T22:04:37.9111492Z   "status": "success"
+2026-12-09T22:04:37.9111681Z }
+2026-12-09T22:04:37.9111850Z PASS: successful purchase
+2026-12-09T22:04:37.9145121Z GET http://127.0.0.1:5000/info/2 -> 200
+2026-12-09T22:04:37.9145475Z {
+2026-12-09T22:04:37.9145661Z   "price": 50,
+2026-12-09T22:04:37.9145916Z   "quantity": 4,
+2026-12-09T22:04:37.9146141Z   "title": "RPCs for Noobs"
+2026-12-09T22:04:37.9146340Z }
+2026-12-09T22:04:37.9146505Z PASS: stock decrement
+2026-12-09T22:04:37.9179321Z GET http://127.0.0.1:5000/info/99 -> 404
+2026-12-09T22:04:37.9179601Z {
+2026-12-09T22:04:37.9179775Z   "reason": "not_found",
+2026-12-09T22:04:37.9179983Z   "status": "fail"
+2026-12-09T22:04:37.9180157Z }
+2026-12-09T22:04:37.9229110Z POST http://127.0.0.1:5000/purchase/99 -> 404
+2026-12-09T22:04:37.9229613Z {
+2026-12-09T22:04:37.9229860Z   "reason": "not_found",
+2026-12-09T22:04:37.9230159Z   "status": "fail"
+2026-12-09T22:04:37.9230419Z }
+2026-12-09T22:04:37.9245096Z POST http://127.0.0.1:5001/update/2 -> 400
+2026-12-09T22:04:37.9245733Z {
+2026-12-09T22:04:37.9246203Z   "reason": "invalid_price",
+2026-12-09T22:04:37.9246547Z   "status": "fail"
+2026-12-09T22:04:37.9246819Z }
+2026-12-09T22:04:37.9274524Z PUT http://127.0.0.1:5001/update/2 -> 200
+2026-12-09T22:04:37.9275801Z {
+2026-12-09T22:04:37.9276229Z   "id": 2,
+2026-12-09T22:04:37.9276419Z   "price": 60,
+2026-12-09T22:04:37.9276810Z   "quantity": 6,
+2026-12-09T22:04:37.9277018Z   "title": "RPCs for Noobs",
+2026-12-09T22:04:37.9277251Z   "topic": "distributed systems"
+2026-12-09T22:04:37.9277464Z }
+2026-12-09T22:04:37.9309375Z GET http://127.0.0.1:5000/info/2 -> 200
+2026-12-09T22:04:37.9309755Z {
+2026-12-09T22:04:37.9309982Z   "price": 60,
+2026-12-09T22:04:37.9310245Z   "quantity": 6,
+2026-12-09T22:04:37.9310515Z   "title": "RPCs for Noobs"
+2026-12-09T22:04:37.9310812Z }
+2026-12-09T22:04:37.9311031Z PASS: restock
+2026-12-09T22:04:37.9342976Z GET http://127.0.0.1:5000/info/2 -> 200
+2026-12-09T22:04:37.9343728Z {
+2026-12-09T22:04:37.9343993Z   "price": 60,
+2026-12-09T22:04:37.9344267Z   "quantity": 6,
+2026-12-09T22:04:37.9344550Z   "title": "RPCs for Noobs"
+2026-12-09T22:04:37.9344853Z }
+2026-12-09T22:04:37.9345082Z PASS: price update
+2026-12-09T22:04:37.9765938Z [
+2026-12-09T22:04:37.9766223Z   [
+2026-12-09T22:04:37.9766479Z     200,
+2026-12-09T22:04:37.9766725Z     {
+2026-12-09T22:04:37.9766963Z       "item_id": 4,
+2026-12-09T22:04:37.9767256Z       "message": "bought book Cooking for the Impatient Undergrad",
+2026-12-09T22:04:37.9767611Z       "order_id": "0e6a1152-569e-48fd-bd91-faf1fd34bd83",
+2026-12-09T22:04:37.9767866Z       "price": 35,
+2026-12-09T22:04:37.9768049Z       "status": "success"
+2026-12-09T22:04:37.9768238Z     }
+2026-12-09T22:04:37.9768397Z   ],
+2026-12-09T22:04:37.9768544Z   [
+2026-12-09T22:04:37.9768693Z     409,
+2026-12-09T22:04:37.9768844Z     {
+2026-12-09T22:04:37.9769045Z       "order_id": "04c7ab36-f1dd-462c-81fb-f65e651e3d8e",
+2026-12-09T22:04:37.9769299Z       "reason": "out_of_stock",
+2026-12-09T22:04:37.9769536Z       "status": "fail"
+2026-12-09T22:04:37.9769782Z     }
+2026-12-09T22:04:37.9769932Z   ],
+2026-12-09T22:04:37.9770077Z   [
+2026-12-09T22:04:37.9770226Z     409,
+2026-12-09T22:04:37.9770431Z     {
+2026-12-09T22:04:37.9770630Z       "order_id": "02cbea8f-d6c6-4f15-8454-1a4a8678a6e0",
+2026-12-09T22:04:37.9770976Z       "reason": "out_of_stock",
+2026-12-09T22:04:37.9771255Z       "status": "fail"
+2026-12-09T22:04:37.9771432Z     }
+2026-12-09T22:04:37.9771659Z   ],
+2026-12-09T22:04:37.9771879Z   [
+2026-12-09T22:04:37.9772221Z     409,
+2026-12-09T22:04:37.9772443Z     {
+2026-12-09T22:04:37.9772729Z       "order_id": "52f53d03-0a26-48d5-ad9a-61a8fc7cfc8f",
+2026-12-09T22:04:37.9773125Z       "reason": "out_of_stock",
+2026-12-09T22:04:37.9773363Z       "status": "fail"
+2026-12-09T22:04:37.9773627Z     }
+2026-12-09T22:04:37.9773880Z   ],
+2026-12-09T22:04:37.9774041Z   [
+2026-12-09T22:04:37.9774194Z     200,
+2026-12-09T22:04:37.9774349Z     {
+2026-12-09T22:04:37.9774527Z       "item_id": 4,
+2026-12-09T22:04:37.9774773Z       "message": "bought book Cooking for the Impatient Undergrad",
+2026-12-09T22:04:37.9775108Z       "order_id": "e0b228af-9094-4403-99ba-ccc28abadc58",
+2026-12-09T22:04:37.9775349Z       "price": 35,
+2026-12-09T22:04:37.9775525Z       "status": "success"
+2026-12-09T22:04:37.9775711Z     }
+2026-12-09T22:04:37.9775861Z   ],
+2026-12-09T22:04:37.9776005Z   [
+2026-12-09T22:04:37.9776157Z     409,
+2026-12-09T22:04:37.9776302Z     {
+2026-12-09T22:04:37.9776513Z       "order_id": "06839f7b-e006-474a-b784-fab11ac7cdf2",
+2026-12-09T22:04:37.9776893Z       "reason": "out_of_stock",
+2026-12-09T22:04:37.9777096Z       "status": "fail"
+2026-12-09T22:04:37.9777264Z     }
+2026-12-09T22:04:37.9777415Z   ],
+2026-12-09T22:04:37.9777558Z   [
+2026-12-09T22:04:37.9777705Z     200,
+2026-12-09T22:04:37.9777850Z     {
+2026-12-09T22:04:37.9778000Z       "item_id": 4,
+2026-12-09T22:04:37.9778226Z       "message": "bought book Cooking for the Impatient Undergrad",
+2026-12-09T22:04:37.9778512Z       "order_id": "93e4383d-8e91-41ce-9ef8-01671387eb27",
+2026-12-09T22:04:37.9778737Z       "price": 35,
+2026-12-09T22:04:37.9778905Z       "status": "success"
+2026-12-09T22:04:37.9779075Z     }
+2026-12-09T22:04:37.9779220Z   ],
+2026-12-09T22:04:37.9779370Z   [
+2026-12-09T22:04:37.9779516Z     409,
+2026-12-09T22:04:37.9779900Z     {
+2026-12-09T22:04:37.9780209Z       "order_id": "5acb0cdd-13ad-4b99-890b-8a5c423ec2e3",
+2026-12-09T22:04:37.9780451Z       "reason": "out_of_stock",
+2026-12-09T22:04:37.9780642Z       "status": "fail"
+2026-12-09T22:04:37.9780804Z     }
+2026-12-09T22:04:37.9780950Z   ]
+2026-12-09T22:04:37.9781155Z ]
+2026-12-09T22:04:37.9781444Z PASS: eight concurrent buys, three successes
+2026-12-09T22:04:37.9804000Z GET http://127.0.0.1:5000/info/4 -> 200
+2026-12-09T22:04:37.9804379Z {
+2026-12-09T22:04:37.9804609Z   "price": 35,
+2026-12-09T22:04:37.9804860Z   "quantity": 0,
+2026-12-09T22:04:37.9805168Z   "title": "Cooking for the Impatient Undergrad"
+2026-12-09T22:04:37.9805448Z }
+2026-12-09T22:04:37.9805618Z PASS: no overselling
+2026-12-09T22:04:37.9824812Z GET http://127.0.0.1:5002/orders -> 200
+2026-12-09T22:04:37.9826977Z [
+2026-12-09T22:04:37.9827365Z   {
+2026-12-09T22:04:37.9827635Z     "book_title": "RPCs for Noobs",
+2026-12-09T22:04:37.9828024Z     "created_at": "2026-12-09T22:04:37.903578+00:00",
+2026-12-09T22:04:37.9828357Z     "item_id": 2,
+2026-12-09T22:04:37.9828630Z     "order_id": "7335e5f5-bf8c-40dc-a965-60a2edba57b7",
+2026-12-09T22:04:37.9828936Z     "price": 50,
+2026-12-09T22:04:37.9829156Z     "status": "completed"
+2026-12-09T22:04:37.9829379Z   },
+2026-12-09T22:04:37.9829561Z   {
+2026-12-09T22:04:37.9829842Z     "book_title": "Cooking for the Impatient Undergrad",
+2026-12-09T22:04:37.9830253Z     "created_at": "2026-12-09T22:04:37.944938+00:00",
+2026-12-09T22:04:37.9830605Z     "item_id": 4,
+2026-12-09T22:04:37.9830908Z     "order_id": "0e6a1152-569e-48fd-bd91-faf1fd34bd83",
+2026-12-09T22:04:37.9831383Z     "price": 35,
+2026-12-09T22:04:37.9831652Z     "status": "completed"
+2026-12-09T22:04:37.9831928Z   },
+2026-12-09T22:04:37.9832297Z   {
+2026-12-09T22:04:37.9832580Z     "book_title": "Cooking for the Impatient Undergrad",
+2026-12-09T22:04:37.9833008Z     "created_at": "2026-12-09T22:04:37.949426+00:00",
+2026-12-09T22:04:37.9833360Z     "item_id": 4,
+2026-12-09T22:04:37.9833660Z     "order_id": "e0b228af-9094-4403-99ba-ccc28abadc58",
+2026-12-09T22:04:37.9834047Z     "price": 35,
+2026-12-09T22:04:37.9834305Z     "status": "completed"
+2026-12-09T22:04:37.9834574Z   },
+2026-12-09T22:04:37.9834786Z   {
+2026-12-09T22:04:37.9835076Z     "book_title": "Cooking for the Impatient Undergrad",
+2026-12-09T22:04:37.9835491Z     "created_at": "2026-12-09T22:04:37.951758+00:00",
+2026-12-09T22:04:37.9835853Z     "item_id": 4,
+2026-12-09T22:04:37.9836152Z     "order_id": "93e4383d-8e91-41ce-9ef8-01671387eb27",
+2026-12-09T22:04:37.9836526Z     "price": 35,
+2026-12-09T22:04:37.9836790Z     "status": "completed"
+2026-12-09T22:04:37.9837060Z   }
+2026-12-09T22:04:37.9837277Z ]
+2026-12-09T22:04:37.9837527Z PASS: four completed purchases
+2026-12-09T22:04:38.0373665Z  Container bazar-verify-1ef7d78c55-frontend-1 Stopping 
+2026-12-09T22:04:48.1846846Z  Container bazar-verify-1ef7d78c55-frontend-1 Stopped 
+2026-12-09T22:04:48.1847328Z  Container bazar-verify-1ef7d78c55-frontend-1 Removing 
+2026-12-09T22:04:48.1909946Z  Container bazar-verify-1ef7d78c55-frontend-1 Removed 
+2026-12-09T22:04:48.1910527Z  Container bazar-verify-1ef7d78c55-order-1 Stopping 
+2026-12-09T22:04:58.2992678Z  Container bazar-verify-1ef7d78c55-order-1 Stopped 
+2026-12-09T22:04:58.2993055Z  Container bazar-verify-1ef7d78c55-order-1 Removing 
+2026-12-09T22:04:58.3057640Z  Container bazar-verify-1ef7d78c55-order-1 Removed 
+2026-12-09T22:04:58.3058192Z  Container bazar-verify-1ef7d78c55-catalog-1 Stopping 
+2026-12-09T22:05:08.4050129Z  Container bazar-verify-1ef7d78c55-catalog-1 Stopped 
+2026-12-09T22:05:08.4050688Z  Container bazar-verify-1ef7d78c55-catalog-1 Removing 
+2026-12-09T22:05:08.4131057Z  Container bazar-verify-1ef7d78c55-catalog-1 Removed 
+2026-12-09T22:05:08.4136308Z  Network bazar-verify-1ef7d78c55_default Removing 
+2026-12-09T22:05:08.4554808Z  Network bazar-verify-1ef7d78c55_default Removed 
+2026-12-09T22:05:08.5317837Z  Network bazar-verify-1ef7d78c55_default Creating 
+2026-12-09T22:05:08.5564343Z  Network bazar-verify-1ef7d78c55_default Created 
+2026-12-09T22:05:08.5573129Z  Container bazar-verify-1ef7d78c55-catalog-1 Creating 
+2026-12-09T22:05:08.5842618Z  Container bazar-verify-1ef7d78c55-catalog-1 Created 
+2026-12-09T22:05:08.5843157Z  Container bazar-verify-1ef7d78c55-order-1 Creating 
+2026-12-09T22:05:08.6052423Z  Container bazar-verify-1ef7d78c55-order-1 Created 
+2026-12-09T22:05:08.6052982Z  Container bazar-verify-1ef7d78c55-frontend-1 Creating 
+2026-12-09T22:05:08.6255908Z  Container bazar-verify-1ef7d78c55-frontend-1 Created 
+2026-12-09T22:05:08.6431150Z  Container bazar-verify-1ef7d78c55-catalog-1 Starting 
+2026-12-09T22:05:08.7528652Z  Container bazar-verify-1ef7d78c55-catalog-1 Started 
+2026-12-09T22:05:08.7529348Z  Container bazar-verify-1ef7d78c55-catalog-1 Waiting 
+2026-12-09T22:05:14.2546164Z  Container bazar-verify-1ef7d78c55-catalog-1 Healthy 
+2026-12-09T22:05:14.2546627Z  Container bazar-verify-1ef7d78c55-order-1 Starting 
+2026-12-09T22:05:14.3656567Z  Container bazar-verify-1ef7d78c55-order-1 Started 
+2026-12-09T22:05:14.3656979Z  Container bazar-verify-1ef7d78c55-catalog-1 Waiting 
+2026-12-09T22:05:14.3657301Z  Container bazar-verify-1ef7d78c55-order-1 Waiting 
+2026-12-09T22:05:14.8671543Z  Container bazar-verify-1ef7d78c55-catalog-1 Healthy 
+2026-12-09T22:05:19.8667034Z  Container bazar-verify-1ef7d78c55-order-1 Healthy 
+2026-12-09T22:05:19.8667580Z  Container bazar-verify-1ef7d78c55-frontend-1 Starting 
+2026-12-09T22:05:19.9855010Z  Container bazar-verify-1ef7d78c55-frontend-1 Started 
+2026-12-09T22:05:19.9855884Z  Container bazar-verify-1ef7d78c55-frontend-1 Waiting 
+2026-12-09T22:05:19.9856569Z  Container bazar-verify-1ef7d78c55-catalog-1 Waiting 
+2026-12-09T22:05:19.9857040Z  Container bazar-verify-1ef7d78c55-order-1 Waiting 
+2026-12-09T22:05:20.4870099Z  Container bazar-verify-1ef7d78c55-catalog-1 Healthy 
+2026-12-09T22:05:20.4870503Z  Container bazar-verify-1ef7d78c55-order-1 Healthy 
+2026-12-09T22:05:25.4868636Z  Container bazar-verify-1ef7d78c55-frontend-1 Healthy 
+2026-12-09T22:05:25.4986018Z GET http://127.0.0.1:5000/info/2 -> 200
+2026-12-09T22:05:25.4986657Z {
+2026-12-09T22:05:25.4986898Z   "price": 60,
+2026-12-09T22:05:25.4987160Z   "quantity": 6,
+2026-12-09T22:05:25.4987423Z   "title": "RPCs for Noobs"
+2026-12-09T22:05:25.4987627Z }
+2026-12-09T22:05:25.4991785Z PASS: catalog persists
+2026-12-09T22:05:25.5022115Z GET http://127.0.0.1:5000/info/2 -> 200
+2026-12-09T22:05:25.5022625Z {
+2026-12-09T22:05:25.5022890Z   "price": 60,
+2026-12-09T22:05:25.5023169Z   "quantity": 6,
+2026-12-09T22:05:25.5023468Z   "title": "RPCs for Noobs"
+2026-12-09T22:05:25.5023847Z }
+2026-12-09T22:05:25.5027945Z PASS: price persists
+2026-12-09T22:05:25.5045857Z GET http://127.0.0.1:5002/orders -> 200
+2026-12-09T22:05:25.5051826Z [
+2026-12-09T22:05:25.5052277Z   {
+2026-12-09T22:05:25.5052465Z     "book_title": "RPCs for Noobs",
+2026-12-09T22:05:25.5052785Z     "created_at": "2026-12-09T22:04:37.903578+00:00",
+2026-12-09T22:05:25.5053178Z     "item_id": 2,
+2026-12-09T22:05:25.5053491Z     "order_id": "7335e5f5-bf8c-40dc-a965-60a2edba57b7",
+2026-12-09T22:05:25.5053761Z     "price": 50,
+2026-12-09T22:05:25.5054018Z     "status": "completed"
+2026-12-09T22:05:25.5054212Z   },
+2026-12-09T22:05:25.5054366Z   {
+2026-12-09T22:05:25.5054609Z     "book_title": "Cooking for the Impatient Undergrad",
+2026-12-09T22:05:25.5054917Z     "created_at": "2026-12-09T22:04:37.944938+00:00",
+2026-12-09T22:05:25.5055155Z     "item_id": 4,
+2026-12-09T22:05:25.5055369Z     "order_id": "0e6a1152-569e-48fd-bd91-faf1fd34bd83",
+2026-12-09T22:05:25.5055615Z     "price": 35,
+2026-12-09T22:05:25.5055805Z     "status": "completed"
+2026-12-09T22:05:25.5056001Z   },
+2026-12-09T22:05:25.5056155Z   {
+2026-12-09T22:05:25.5056353Z     "book_title": "Cooking for the Impatient Undergrad",
+2026-12-09T22:05:25.5056634Z     "created_at": "2026-12-09T22:04:37.949426+00:00",
+2026-12-09T22:05:25.5056867Z     "item_id": 4,
+2026-12-09T22:05:25.5057071Z     "order_id": "e0b228af-9094-4403-99ba-ccc28abadc58",
+2026-12-09T22:05:25.5057307Z     "price": 35,
+2026-12-09T22:05:25.5057488Z     "status": "completed"
+2026-12-09T22:05:25.5057920Z   },
+2026-12-09T22:05:25.5058074Z   {
+2026-12-09T22:05:25.5058415Z     "book_title": "Cooking for the Impatient Undergrad",
+2026-12-09T22:05:25.5058701Z     "created_at": "2026-12-09T22:04:37.951758+00:00",
+2026-12-09T22:05:25.5058932Z     "item_id": 4,
+2026-12-09T22:05:25.5059136Z     "order_id": "93e4383d-8e91-41ce-9ef8-01671387eb27",
+2026-12-09T22:05:25.5059366Z     "price": 35,
+2026-12-09T22:05:25.5059543Z     "status": "completed"
+2026-12-09T22:05:25.5059720Z   }
+2026-12-09T22:05:25.5059909Z ]
+2026-12-09T22:05:25.5060169Z PASS: order history persists
+2026-12-09T22:05:25.5080985Z GET http://127.0.0.1:5000/info/4 -> 200
+2026-12-09T22:05:25.5081557Z {
+2026-12-09T22:05:25.5081797Z   "price": 35,
+2026-12-09T22:05:25.5082181Z   "quantity": 0,
+2026-12-09T22:05:25.5082491Z   "title": "Cooking for the Impatient Undergrad"
+2026-12-09T22:05:25.5082812Z }
+2026-12-09T22:05:25.5083011Z PASS: depleted stock persists
+2026-12-09T22:05:25.5083238Z OVERALL RESULT: PASS
+2026-12-09T22:05:25.5612664Z catalog-1   |  * Serving Flask app 'catalog.app'
+2026-12-09T22:05:25.5622595Z order-1     |  * Serving Flask app 'order.app'
+2026-12-09T22:05:25.5623068Z catalog-1   |  * Debug mode: off
+2026-12-09T22:05:25.5624383Z catalog-1   | 2026-12-09 22:05:09,140 INFO [catalog] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+2026-12-09T22:05:25.5625373Z catalog-1   |  * Running on all addresses (0.0.0.0)
+2026-12-09T22:05:25.5625774Z order-1     |  * Debug mode: off
+2026-12-09T22:05:25.5626153Z frontend-1  |  * Serving Flask app 'frontend.app'
+2026-12-09T22:05:25.5626532Z frontend-1  |  * Debug mode: off
+2026-12-09T22:05:25.5627443Z frontend-1  | 2026-12-09 22:05:20,417 INFO [frontend] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+2026-12-09T22:05:25.5628202Z frontend-1  |  * Running on all addresses (0.0.0.0)
+2026-12-09T22:05:25.5628668Z frontend-1  |  * Running on http://127.0.0.1:5000
+2026-12-09T22:05:25.5630650Z frontend-1  |  * Running on http://172.18.0.4:5000
+2026-12-09T22:05:25.5631307Z frontend-1  | 2026-12-09 22:05:20,417 INFO [frontend] [33mPress CTRL+C to quit[0m
+2026-12-09T22:05:25.5632152Z frontend-1  | 2026-12-09 22:05:25,195 INFO [frontend] 127.0.0.1 - - [09/Dec/2026 22:05:25] "GET /health HTTP/1.1" 200 -
+2026-12-09T22:05:25.5632798Z frontend-1  | 2026-12-09 22:05:25,497 INFO [frontend] info -> 200
+2026-12-09T22:05:25.5633432Z frontend-1  | 2026-12-09 22:05:25,497 INFO [frontend] 172.18.0.1 - - [09/Dec/2026 22:05:25] "GET /info/2 HTTP/1.1" 200 -
+2026-12-09T22:05:25.5634110Z frontend-1  | 2026-12-09 22:05:25,501 INFO [frontend] info -> 200
+2026-12-09T22:05:25.5634809Z frontend-1  | 2026-12-09 22:05:25,501 INFO [frontend] 172.18.0.1 - - [09/Dec/2026 22:05:25] "GET /info/2 HTTP/1.1" 200 -
+2026-12-09T22:05:25.5635479Z frontend-1  | 2026-12-09 22:05:25,507 INFO [frontend] info -> 200
+2026-12-09T22:05:25.5636123Z frontend-1  | 2026-12-09 22:05:25,507 INFO [frontend] 172.18.0.1 - - [09/Dec/2026 22:05:25] "GET /info/4 HTTP/1.1" 200 -
+2026-12-09T22:05:25.5636771Z catalog-1   |  * Running on http://127.0.0.1:5001
+2026-12-09T22:05:25.5637836Z order-1     | 2026-12-09 22:05:14,805 INFO [order] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+2026-12-09T22:05:25.5638781Z order-1     |  * Running on all addresses (0.0.0.0)
+2026-12-09T22:05:25.5639216Z order-1     |  * Running on http://127.0.0.1:5002
+2026-12-09T22:05:25.5639613Z order-1     |  * Running on http://172.18.0.3:5002
+2026-12-09T22:05:25.5640199Z order-1     | 2026-12-09 22:05:14,805 INFO [order] [33mPress CTRL+C to quit[0m
+2026-12-09T22:05:25.5640868Z order-1     | 2026-12-09 22:05:19,579 INFO [order] 127.0.0.1 - - [09/Dec/2026 22:05:19] "GET /health HTTP/1.1" 200 -
+2026-12-09T22:05:25.5641591Z order-1     | 2026-12-09 22:05:24,799 INFO [order] 127.0.0.1 - - [09/Dec/2026 22:05:24] "GET /health HTTP/1.1" 200 -
+2026-12-09T22:05:25.5643109Z order-1     | 2026-12-09 22:05:25,504 INFO [order] 172.18.0.1 - - [09/Dec/2026 22:05:25] "GET /orders HTTP/1.1" 200 -
+2026-12-09T22:05:25.5643775Z catalog-1   |  * Running on http://172.18.0.2:5001
+2026-12-09T22:05:25.5644394Z catalog-1   | 2026-12-09 22:05:09,140 INFO [catalog] [33mPress CTRL+C to quit[0m
+2026-12-09T22:05:25.5645098Z catalog-1   | 2026-12-09 22:05:13,967 INFO [catalog] 127.0.0.1 - - [09/Dec/2026 22:05:13] "GET /health HTTP/1.1" 200 -
+2026-12-09T22:05:25.5645929Z catalog-1   | 2026-12-09 22:05:19,190 INFO [catalog] 127.0.0.1 - - [09/Dec/2026 22:05:19] "GET /health HTTP/1.1" 200 -
+2026-12-09T22:05:25.5646748Z catalog-1   | 2026-12-09 22:05:24,408 INFO [catalog] 127.0.0.1 - - [09/Dec/2026 22:05:24] "GET /health HTTP/1.1" 200 -
+2026-12-09T22:05:25.5647169Z catalog-1   | 2026-12-09 22:05:25,496 INFO [catalog] Read item=2
+2026-12-09T22:05:25.5647589Z catalog-1   | 2026-12-09 22:05:25,497 INFO [catalog] 172.18.0.4 - - [09/Dec/2026 22:05:25] "GET /info/2 HTTP/1.1" 200 -
+2026-12-09T22:05:25.5648012Z catalog-1   | 2026-12-09 22:05:25,500 INFO [catalog] Read item=2
+2026-12-09T22:05:25.5648401Z catalog-1   | 2026-12-09 22:05:25,501 INFO [catalog] 172.18.0.4 - - [09/Dec/2026 22:05:25] "GET /info/2 HTTP/1.1" 200 -
+2026-12-09T22:05:25.5648794Z catalog-1   | 2026-12-09 22:05:25,506 INFO [catalog] Read item=4
+2026-12-09T22:05:25.5649187Z catalog-1   | 2026-12-09 22:05:25,507 INFO [catalog] 172.18.0.4 - - [09/Dec/2026 22:05:25] "GET /info/4 HTTP/1.1" 200 -
+2026-12-09T22:05:25.6143831Z  Container bazar-verify-1ef7d78c55-frontend-1 Stopping 
+2026-12-09T22:05:35.7370742Z  Container bazar-verify-1ef7d78c55-frontend-1 Stopped 
+2026-12-09T22:05:35.7371943Z  Container bazar-verify-1ef7d78c55-frontend-1 Removing 
+2026-12-09T22:05:35.7440148Z  Container bazar-verify-1ef7d78c55-frontend-1 Removed 
+2026-12-09T22:05:35.7440861Z  Container bazar-verify-1ef7d78c55-order-1 Stopping 
+2026-12-09T22:05:45.8652538Z  Container bazar-verify-1ef7d78c55-order-1 Stopped 
+2026-12-09T22:05:45.8653058Z  Container bazar-verify-1ef7d78c55-order-1 Removing 
+2026-12-09T22:05:45.8727465Z  Container bazar-verify-1ef7d78c55-order-1 Removed 
+2026-12-09T22:05:45.8728004Z  Container bazar-verify-1ef7d78c55-catalog-1 Stopping 
+2026-12-09T22:05:55.9820016Z  Container bazar-verify-1ef7d78c55-catalog-1 Stopped 
+2026-12-09T22:05:55.9823075Z  Container bazar-verify-1ef7d78c55-catalog-1 Removing 
+2026-12-09T22:05:55.9899124Z  Container bazar-verify-1ef7d78c55-catalog-1 Removed 
+2026-12-09T22:05:55.9901618Z  Volume bazar-verify-1ef7d78c55_catalog_data Removing 
+2026-12-09T22:05:55.9906061Z  Network bazar-verify-1ef7d78c55_default Removing 
+2026-12-09T22:05:55.9906824Z  Volume bazar-verify-1ef7d78c55_order_data Removing 
+2026-12-09T22:05:55.9915843Z  Volume bazar-verify-1ef7d78c55_catalog_data Removed 
+2026-12-09T22:05:55.9923135Z  Volume bazar-verify-1ef7d78c55_order_data Removed 
+2026-12-09T22:05:56.0336192Z  Network bazar-verify-1ef7d78c55_default Removed 
