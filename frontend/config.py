@@ -30,6 +30,11 @@ class Settings:
     timeout: float = 35.0
     catalog_replicas: tuple[str, ...] = ()
     order_replicas: tuple[str, ...] = ()
+    cache_capacity: int = 0
+
+    def __post_init__(self):
+        if type(self.cache_capacity) is not int or not 0 <= self.cache_capacity <= 10000:
+            raise ValueError("FRONTEND_CACHE_CAPACITY must be between 0 and 10000")
 
     @property
     def catalog_pool(self):
@@ -51,4 +56,5 @@ class Settings:
             timeout=timeout,
             catalog_replicas=replica_urls(os.getenv("CATALOG_URLS")),
             order_replicas=replica_urls(os.getenv("ORDER_URLS")),
+            cache_capacity=int(os.getenv("FRONTEND_CACHE_CAPACITY", "0")),
         )
