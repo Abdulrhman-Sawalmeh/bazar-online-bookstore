@@ -28,6 +28,14 @@ def create_app(settings=None, gateway=None):
     def info(item_id):
         if not valid_id(item_id):
             return jsonify(status="fail", reason="not_found"), 404
+        if isinstance(gateway, Gateway):
+            bypass = (request.args.get("cache") == "off"
+                      or request.headers.get("X-Cache-Bypass") == "1")
+            body, status, disposition = gateway.info_with_cache(item_id, bypass)
+            response = jsonify(body)
+            response.headers["X-Cache"] = disposition
+            app.logger.info("info -> %d cache=%s", status, disposition)
+            return response, status
         return reply("info", gateway.info(item_id))
 
     @app.route("/purchase/<int:item_id>", methods=["POST", "PUT"])
@@ -38,6 +46,14 @@ def create_app(settings=None, gateway=None):
         result = (gateway.purchase(item_id, request.method, key)
                   if key is not None else gateway.purchase(item_id, request.method))
         return reply("purchase", result)
+
+    @app.get("/cache/stats")
+    def cache_stats():
+        return jsonify(gateway.cache_stats())
+
+    @app.post("/cache/clear")
+    def cache_clear():
+        return jsonify(gateway.clear_cache())
 
     @app.get("/health")
     def health():
