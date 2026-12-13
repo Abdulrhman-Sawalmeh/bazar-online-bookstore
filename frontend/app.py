@@ -34,7 +34,10 @@ def create_app(settings=None, gateway=None):
     def purchase(item_id):
         if not valid_id(item_id):
             return jsonify(status="fail", reason="not_found"), 404
-        return reply("purchase", gateway.purchase(item_id, request.method))
+        key = request.headers.get("Idempotency-Key")
+        result = (gateway.purchase(item_id, request.method, key)
+                  if key is not None else gateway.purchase(item_id, request.method))
+        return reply("purchase", result)
 
     @app.get("/health")
     def health():
