@@ -1,4 +1,4 @@
-"""Configuration for the single Lab 1 frontend."""
+"""Configuration for the single frontend and its backend replica pools."""
 
 from dataclasses import dataclass
 import math
@@ -14,11 +14,30 @@ def service_url(value):
     return url
 
 
+def replica_urls(raw):
+    if raw is None:
+        return ()
+    values = tuple(service_url(part.strip()) for part in raw.split(","))
+    if len(set(values)) != len(values):
+        raise ValueError("Replica URLs must be distinct")
+    return values
+
+
 @dataclass(frozen=True)
 class Settings:
     catalog_url: str
     order_url: str
     timeout: float = 35.0
+    catalog_replicas: tuple[str, ...] = ()
+    order_replicas: tuple[str, ...] = ()
+
+    @property
+    def catalog_pool(self):
+        return self.catalog_replicas or (self.catalog_url,)
+
+    @property
+    def order_pool(self):
+        return self.order_replicas or (self.order_url,)
 
     @classmethod
     def from_env(cls):
@@ -30,4 +49,6 @@ class Settings:
             catalog_url=service_url(os.getenv("CATALOG_URL", "http://127.0.0.1:5001")),
             order_url=service_url(os.getenv("ORDER_URL", "http://127.0.0.1:5002")),
             timeout=timeout,
+            catalog_replicas=replica_urls(os.getenv("CATALOG_URLS")),
+            order_replicas=replica_urls(os.getenv("ORDER_URLS")),
         )
