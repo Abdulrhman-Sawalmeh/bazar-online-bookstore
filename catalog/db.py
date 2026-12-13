@@ -4,7 +4,7 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
-from .books import BOOKS
+from .books import BOOKS, LAB2_BOOKS
 
 
 @contextmanager
@@ -18,7 +18,7 @@ def connect(db_path):
         connection.close()
 
 
-def initialize(db_path):
+def initialize(db_path, include_lab2=False):
     Path(db_path).parent.mkdir(parents=True, exist_ok=True)
     with connect(db_path) as connection:
         connection.execute("PRAGMA journal_mode=WAL")
@@ -35,7 +35,8 @@ def initialize(db_path):
             """)
             # Never overwrite stock or prices that were changed in a previous run.
             connection.executemany(
-                "INSERT OR IGNORE INTO books VALUES (?, ?, ?, ?, ?)", BOOKS
+                "INSERT OR IGNORE INTO books VALUES (?, ?, ?, ?, ?)",
+                BOOKS + LAB2_BOOKS if include_lab2 else BOOKS,
             )
             connection.commit()
         except Exception:
