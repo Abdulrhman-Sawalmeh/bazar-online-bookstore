@@ -4,10 +4,14 @@ from urllib.parse import quote
 
 import requests
 
+from .routing import RoundRobin
+
 
 class Gateway:
     def __init__(self, settings):
         self.settings = settings
+        self.catalog = RoundRobin(settings.catalog_pool)
+        self.order = RoundRobin(settings.order_pool)
 
     def _forward(self, method, url, expected):
         writing = method != "GET"
@@ -41,10 +45,10 @@ class Gateway:
 
     def search(self, topic):
         encoded = quote(topic, safe="")
-        return self._forward("GET", f"{self.settings.catalog_url}/search/{encoded}", list)
+        return self._forward("GET", f"{self.catalog.choose()}/search/{encoded}", list)
 
     def info(self, item_id):
-        return self._forward("GET", f"{self.settings.catalog_url}/info/{item_id}", dict)
+        return self._forward("GET", f"{self.catalog.choose()}/info/{item_id}", dict)
 
     def purchase(self, item_id, method="POST"):
-        return self._forward(method, f"{self.settings.order_url}/purchase/{item_id}", dict)
+        return self._forward(method, f"{self.order.choose()}/purchase/{item_id}", dict)
