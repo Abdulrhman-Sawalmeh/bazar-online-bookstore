@@ -1,8 +1,8 @@
-name: Lab 1 verification
+name: Baseline and regression verification
 
 on:
   push:
-    branches: [main]
+    branches: [main, lab2]
   pull_request:
     branches: [main]
   workflow_dispatch:
