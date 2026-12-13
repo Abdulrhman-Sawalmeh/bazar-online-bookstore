@@ -11,12 +11,14 @@ from .inventory import InventoryError, MAX_INTEGER, update_book
 from .queries import get_book, search_books
 
 
-def create_app(db_path=None):
+def create_app(db_path=None, include_lab2=None):
     app = Flask(__name__)
     app.config["DATABASE"] = str(
         db_path if db_path is not None else os.getenv("CATALOG_DB_PATH", "data/catalog.db")
     )
-    initialize(app.config["DATABASE"])
+    if include_lab2 is None:
+        include_lab2 = os.getenv("CATALOG_LAB2", "false").lower() in {"1", "true", "yes"}
+    initialize(app.config["DATABASE"], include_lab2=include_lab2)
 
     def database():
         return app.config["DATABASE"]
