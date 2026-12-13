@@ -16,12 +16,13 @@ class CatalogClient:
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
 
-    def _call(self, method, path, payload=None):
+    def _call(self, method, path, payload=None, mutation_id=None):
         writing = method == "POST"
+        options = {"headers": {"X-Mutation-ID": mutation_id}} if mutation_id is not None else {}
         try:
             response = requests.request(
                 method, self.base_url + path, json=payload, timeout=self.timeout,
-                allow_redirects=False,
+                allow_redirects=False, **options,
             )
         except requests.RequestException as exc:
             # A timed-out write may already have committed. Do not blindly retry it.
@@ -30,7 +31,11 @@ class CatalogClient:
         if response.status_code == 404:
             raise CatalogError("not_found", 404)
         if response.status_code == 409:
-            raise CatalogError("out_of_stock", 409)
+            try:
+                reason = response.json().get("reason", "out_of_stock")
+            except (ValueError, AttributeError):
+                reason = "catalog_conflict"
+            raise CatalogError(reason, 409, uncertain=reason != "out_of_stock")
         if response.status_code != 200:
             raise CatalogError("catalog_error", 502, uncertain=writing)
         try:
@@ -52,5 +57,5 @@ class CatalogClient:
     def info(self, item_id):
         return self._call("GET", f"/info/{item_id}")
 
-    def decrement(self, item_id):
-        return self._call("POST", f"/update/{item_id}", {"quantity_delta": -1})
+    def decrement(self, item_id, mutation_id=None):
+        return self._call("POST", f"/update/{item_id}", {"quantity_delta": -1}, mutation_id)
