@@ -6,3 +6,10 @@ BOOKS = (
     (3, "Xen and the Art of Surviving Undergraduate School", "undergraduate school", 4, 65),
     (4, "Cooking for the Impatient Undergrad", "undergraduate school", 3, 35),
 )
+
+# Lab 2 extends the original catalog without changing existing book IDs.
+LAB2_BOOKS = (
+    (5, "How to finish Project 3 on time", "distributed systems", 7, 40),
+    (6, "Why theory classes are so hard.", "undergraduate school", 6, 55),
+    (7, "Spring in the Pioneer Valley", "spring", 5, 30),
+)
