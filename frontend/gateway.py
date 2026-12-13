@@ -6,6 +6,7 @@ from uuid import uuid4
 import requests
 
 from .routing import RoundRobin
+from .cache import ReadCache
 
 
 class Gateway:
@@ -13,6 +14,7 @@ class Gateway:
         self.settings = settings
         self.catalog = RoundRobin(settings.catalog_pool)
         self.order = RoundRobin(settings.order_pool)
+        self.cache = ReadCache(settings.cache_capacity) if settings.cache_capacity else None
 
     def _forward(self, method, url, expected, key=None):
         writing = method != "GET"
@@ -53,8 +55,26 @@ class Gateway:
         encoded = quote(topic, safe="")
         return self._forward("GET", f"{self.catalog.choose()}/search/{encoded}", list)
 
+    def info_with_cache(self, item_id, bypass=False):
+        def load():
+            return self._forward("GET", f"{self.catalog.choose()}/info/{item_id}", dict)
+
+        if self.cache is None:
+            body, status = load()
+            return body, status, "DISABLED"
+        return self.cache.lookup(item_id, load, bypass=bypass)
+
     def info(self, item_id):
-        return self._forward("GET", f"{self.catalog.choose()}/info/{item_id}", dict)
+        body, status, _ = self.info_with_cache(item_id)
+        return body, status
+
+    def cache_stats(self):
+        return self.cache.stats() if self.cache is not None else {"enabled": False, "size": 0}
+
+    def clear_cache(self):
+        if self.cache is not None:
+            self.cache.clear()
+        return self.cache_stats()
 
     def purchase(self, item_id, method="POST", key=None):
         if key is None and len(self.settings.order_pool) > 1:
