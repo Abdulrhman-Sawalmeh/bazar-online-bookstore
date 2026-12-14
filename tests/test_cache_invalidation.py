@@ -142,3 +142,41 @@ def test_inflight_old_response_cannot_refill_after_write(tmp_path):
         assert info(front).headers["X-Cache"] == "HIT"
         assert info(front).json()["quantity"] == 4
         assert requests.get(front+"/cache/stats",timeout=5).json()["discarded_fills"] == 1
+
+
+def test_lost_begin_ack_and_catalog_restart_recover_without_write(tmp_path):
+    with stack(tmp_path) as (front,c1,c2,cp,servers,settings):
+        assert info(front).status_code == 200
+        original = requests.post
+        def lose_begin(url,*args,**kwargs):
+            reply = original(url,*args,**kwargs)
+            if url == front+"/cache/invalidate/2/begin":
+                raise requests.Timeout("begin acknowledgement lost")
+            return reply
+        with patch("catalog.cache_fence.requests.post", side_effect=lose_begin):
+            assert update(c1,{"quantity_delta":-1}).status_code == 503
+        assert snapshot(cp)["books"][1]["quantity"] == 5
+        assert requests.get(front+"/cache/stats",timeout=5).json()["fenced_items"] == 1
+        servers[0].app = catalog_app(cp, True, CatalogSettings("primary", c2, 5, front))
+        assert requests.post(c1+"/replica/reconcile",timeout=15).status_code == 200
+        assert requests.get(front+"/cache/stats",timeout=5).json()["fenced_items"] == 0
+        assert info(front).json()["quantity"] == 5
+
+
+def test_failed_catalog_replication_keeps_fence_until_recovery(tmp_path):
+    with stack(tmp_path) as (front,c1,c2,cp,servers,settings):
+        assert info(front).status_code == 200
+        original = requests.request
+        def fail_snapshot(method,url,*args,**kwargs):
+            if url == c2+"/replica/snapshot":
+                raise requests.ConnectionError("secondary offline")
+            return original(method,url,*args,**kwargs)
+        with patch("catalog.replica.requests.request",side_effect=fail_snapshot):
+            assert update(c1,{"quantity_delta":-1}).status_code == 503
+            assert snapshot(cp)["books"][1]["quantity"] == 4
+            assert requests.get(front+"/cache/stats",timeout=5).json()["fenced_items"] == 1
+            reply = info(front)
+            assert reply.status_code != 200 and reply.headers["X-Cache"] == "BLOCKED"
+        assert requests.post(c1+"/replica/reconcile",timeout=15).status_code == 200
+        assert info(front).json()["quantity"] == 4
+        assert requests.get(front+"/cache/stats",timeout=5).json()["fenced_items"] == 0
