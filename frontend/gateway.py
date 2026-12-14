@@ -7,6 +7,7 @@ import requests
 
 from .routing import RoundRobin
 from .cache import ReadCache
+from .fences import FenceRegistry
 
 
 class Gateway:
@@ -15,6 +16,7 @@ class Gateway:
         self.catalog = RoundRobin(settings.catalog_pool)
         self.order = RoundRobin(settings.order_pool)
         self.cache = ReadCache(settings.cache_capacity) if settings.cache_capacity else None
+        self.fences = FenceRegistry(settings.fence_db, self.cache) if settings.fence_db else None
 
     def _forward(self, method, url, expected, key=None):
         writing = method != "GET"
