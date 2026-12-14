@@ -31,6 +31,7 @@ class Settings:
     catalog_replicas: tuple[str, ...] = ()
     order_replicas: tuple[str, ...] = ()
     cache_capacity: int = 0
+    fence_db: str = ""
 
     def __post_init__(self):
         if type(self.cache_capacity) is not int or not 0 <= self.cache_capacity <= 10000:
@@ -50,11 +51,16 @@ class Settings:
         timeout = float(os.getenv("FRONTEND_HTTP_TIMEOUT", "35"))
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("FRONTEND_HTTP_TIMEOUT must be finite and positive")
+        capacity = int(os.getenv("FRONTEND_CACHE_CAPACITY", "0"))
+        fence_db = os.getenv("FRONTEND_FENCE_DB", "")
+        if capacity and not fence_db:
+            raise ValueError("Enabled cache requires FRONTEND_FENCE_DB")
         return cls(
             catalog_url=service_url(os.getenv("CATALOG_URL", "http://127.0.0.1:5001")),
             order_url=service_url(os.getenv("ORDER_URL", "http://127.0.0.1:5002")),
             timeout=timeout,
             catalog_replicas=replica_urls(os.getenv("CATALOG_URLS")),
             order_replicas=replica_urls(os.getenv("ORDER_URLS")),
-            cache_capacity=int(os.getenv("FRONTEND_CACHE_CAPACITY", "0")),
+            cache_capacity=capacity,
+            fence_db=fence_db,
         )
