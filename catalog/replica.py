@@ -7,7 +7,8 @@ from threading import RLock
 
 import requests
 
-from .inventory import InventoryError
+from .inventory import InventoryError, validate_update
+from .cache_fence import CacheFence
 from .replica_store import acknowledge, apply_snapshot, initialize_replication, mutate, snapshot
 
 
@@ -17,6 +18,8 @@ class CatalogReplica:
         self.settings = settings
         self.lock = RLock()
         initialize_replication(path)
+        self.fence = (CacheFence(path, settings.frontend_url, settings.timeout)
+                      if settings.frontend_url else None)
 
     def _remote(self, method, path, payload=None, headers=None):
         try:
@@ -48,18 +51,24 @@ class CatalogReplica:
             acknowledge(self.path, state["version"])
         return state
 
+    def _ready(self, force=False):
+        state = self._sync(force)
+        if self.fence is not None:
+            self.fence.release_pending()
+        return state
+
     def state(self):
         if self.settings.role != "primary":
             raise InventoryError("primary_required", 403)
         with self.lock:
-            state = self._sync()
+            state = self._ready()
             return {"version": state["version"], "digest": state["digest"]}
 
     def reconcile(self):
         if self.settings.role != "primary":
             raise InventoryError("primary_required", 403)
         with self.lock:
-            state = self._sync(force=True)
+            state = self._ready(force=True)
             return {"version": state["version"], "digest": state["digest"]}
 
     def receive(self, state):
@@ -73,15 +82,24 @@ class CatalogReplica:
             return self._remote("POST", f"/update/{item_id}", payload, headers)
         with self.lock:
             # Repair any previously committed but unacknowledged version first.
-            self._sync()
-            result = mutate(self.path, item_id, payload, mutation_id)
-            self._sync()
+            self._ready()
+            validate_update(payload)
+            if self.fence is not None:
+                self.fence.begin(item_id)
+            try:
+                result = mutate(self.path, item_id, payload, mutation_id)
+            except InventoryError:
+                # A rejected transaction did not change stock; still close the fence.
+                self._ready()
+                raise
+            # A crash or failed callback leaves the durable journal for recovery.
+            self._ready()
             return result
 
     def read_rows(self):
         if self.settings.role == "primary":
             with self.lock:
-                return self._sync()["books"]
+                return self._ready()["books"]
 
         # Read a transactionally consistent local snapshot, then validate its
         # exact version and content against the primary. Never return stale data.
