@@ -1,5 +1,8 @@
 """Public JSON API for the two-tier bookstore."""
 
+import re
+import sqlite3
+
 from flask import Flask, jsonify, request
 from werkzeug.exceptions import HTTPException
 
@@ -54,6 +57,24 @@ def create_app(settings=None, gateway=None):
     @app.post("/cache/clear")
     def cache_clear():
         return jsonify(gateway.clear_cache())
+
+    @app.post("/cache/invalidate/<int:item_id>/<phase>")
+    def invalidate(item_id, phase):
+        data = request.get_json(silent=True)
+        token = data.get("token") if isinstance(data, dict) else None
+        if (not valid_id(item_id) or phase not in {"begin", "end"}
+                or not isinstance(token, str) or not re.fullmatch(r"[a-f0-9]{32}", token)):
+            return jsonify(status="fail", reason="invalid_fence"), 400
+        if not isinstance(gateway, Gateway) or gateway.fences is None:
+            return jsonify(status="error", reason="fence_registry_unavailable"), 503
+        try:
+            state = gateway.fences.change(item_id, token, phase == "begin")
+        except ValueError:
+            return jsonify(status="fail", reason="fence_token_conflict"), 409
+        except sqlite3.Error:
+            app.logger.exception("Fence persistence failed")
+            return jsonify(status="error", reason="fence_storage_error"), 503
+        return jsonify(item_id=item_id, token=token, state=state)
 
     @app.get("/health")
     def health():
