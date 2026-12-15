@@ -146,3 +146,43 @@ def test_rejected_order_key_remains_rejected_after_restock(tmp_path):
         assert requests.get(c2 + "/info/4", timeout=10).json()["quantity"] == 2
         assert buy(o2, 4, "new-attempt").status_code == 200
         assert_synced(cp, cs, op, os)
+
+
+def test_lost_rejection_reply_remains_rejected_after_restock(tmp_path):
+    with stack(tmp_path) as (c1, c2, o1, o2, cp, cs, op, os):
+        assert requests.post(c1 + "/update/4", json={"quantity_delta": -3}, timeout=10).status_code == 200
+        original = requests.request
+
+        def lose_rejection(method, url, *args, **kwargs):
+            reply = original(method, url, *args, **kwargs)
+            if method == "POST" and url == c1 + "/update/4":
+                assert reply.status_code == 409
+                raise requests.Timeout("stock rejection reply lost")
+            return reply
+
+        with patch("order.catalog_client.requests.request", side_effect=lose_rejection):
+            response = buy(o1, 4, "lost-rejection")
+            assert response.status_code == 503
+            assert snapshot(op)["orders"][0]["status"] == "pending"
+
+        assert requests.post(c1 + "/update/4", json={"quantity_delta": 2}, timeout=10).status_code == 200
+        # Same logical attempt cannot turn into a new purchase after restocking.
+        assert buy(o2, 4, "lost-rejection").status_code == 409
+        assert buy(o1, 4, "lost-rejection").status_code == 409
+        assert requests.get(c2 + "/info/4", timeout=10).json()["quantity"] == 2
+        assert snapshot(op)["orders"][0]["status"] == "rejected"
+        assert buy(o2, 4, "fresh-attempt").status_code == 200
+        assert requests.get(c2 + "/info/4", timeout=10).json()["quantity"] == 1
+        assert_synced(cp, cs, op, os)
+
+
+def test_malformed_order_snapshot_is_rejected_without_changes(tmp_path):
+    with stack(tmp_path) as (c1, c2, o1, o2, cp, cs, op, os):
+        assert buy(o1, 2, "valid-order").status_code == 200
+        original = snapshot(os)
+        malformed = snapshot(op)
+        malformed["orders"][0]["status"] = []
+        response = requests.post(o2 + "/replica/snapshot", json=malformed, timeout=10)
+        assert response.status_code == 400
+        assert response.json()["reason"] == "invalid_order_snapshot"
+        assert snapshot(os) == original
