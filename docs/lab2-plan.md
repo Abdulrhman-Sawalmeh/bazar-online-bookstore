@@ -1,5 +1,7 @@
 # Lab 2 — implementation and acceptance plan
 
+**Implementation status:** Completed. See [final design](lab2-design.md), [runtime output](lab2-output.txt), [performance results](performance/results.md) and [verification review](lab2-review.md). The sequence below records the original development plan.
+
 Source: Lab2-v2, Distributed Operating Systems, Fall 2026.
 
 The branch lab1-final preserves the verified three-service Lab 1 submission. This branch extends it incrementally.
@@ -25,4 +27,4 @@ The branch lab1-final preserves the verified three-service Lab 1 submission. Thi
 5. Deploy five containers with independent volumes; verify synchronization and failure handling using real HTTP calls.
 6. Run repeatable performance experiments, generate plots and complete Lab 2 documentation.
 
-Until synchronization and cache consistency are implemented, multiple backend URLs are only a routing foundation, not a safe replicated production configuration. Keep the existing Lab 1 Compose deployment and tests working while building the new stack. Availability may be sacrificed during failures; do not claim distributed atomicity or strong consistency without tests that establish the stated guarantees.
+During incremental development, multiple backend URLs were a routing foundation until synchronization and cache consistency were wired. The completed stack preserves the existing Lab 1 Compose deployment and tests. Availability may be sacrificed during failures; do not claim distributed atomicity or strong consistency without tests that establish the stated guarantees.
