@@ -114,6 +114,7 @@ def apply_snapshot(path, state):
                 or not 1 <= row["item_id"] <= MAX_INT or type(row["price"]) is not int
                 or not 0 <= row["price"] <= MAX_INT
                 or any(not isinstance(row[k], str) or not row[k] for k in ("book_title","created_at"))
+                or not isinstance(row["status"], str)
                 or row["status"] not in {"pending","uncertain","completed","rejected"}
                 or (row["rejection_reason"] is not None and not isinstance(row["rejection_reason"], str))):
             raise ReplicaError("invalid_order_snapshot", 400)
