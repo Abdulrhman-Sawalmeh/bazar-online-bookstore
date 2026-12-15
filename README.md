@@ -1,5 +1,7 @@
 # Bazar.com — Online Bookstore
 
+> **Lab 2 development branch:** See [Lab 2 deployment and five-container demo](docs/lab2-deployment.md). The original Lab 1 instructions below remain available for baseline verification. The frozen submission is on `lab1-final`.
+
 Distributed and Operating Systems — Fall 2026  
 Lab 1: A Multi-tier Online Book Store
 
