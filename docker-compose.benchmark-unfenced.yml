@@ -1,0 +1,9 @@
+# EXPERIMENT ONLY: disable callbacks and caching together.
+# Never use this override with an enabled cache.
+services:
+  catalog1:
+    environment:
+      CATALOG_FRONTEND_URL: ""
+  frontend:
+    environment:
+      FRONTEND_CACHE_CAPACITY: "0"
