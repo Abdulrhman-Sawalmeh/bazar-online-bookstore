@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="284" viewBox="0 0 900 284">
+<rect width="100%" height="100%" fill="white"/>
+<text x="24" y="30" font-family="sans-serif" font-size="20" font-weight="bold" fill="#0f172a">Purchase and update latency</text>
+<text x="24" y="49" font-family="sans-serif" font-size="12" fill="#475569">Mean response time (ms); shorter is faster</text>
+<rect x="24" y="65" width="12" height="12" fill="#2563eb"/>
+<text x="42" y="76" font-family="sans-serif" font-size="12" fill="#334155">Cache enabled</text>
+<rect x="269" y="65" width="12" height="12" fill="#64748b"/>
+<text x="287" y="76" font-family="sans-serif" font-size="12" fill="#334155">Cache disabled</text>
+<rect x="514" y="65" width="12" height="12" fill="#b45309"/>
+<text x="532" y="76" font-family="sans-serif" font-size="12" fill="#334155">Unfenced control</text>
+<text x="24" y="133" font-family="sans-serif" font-size="13" fill="#0f172a">Purchase</text>
+<rect x="235" y="96" width="526.79" height="16" rx="2" fill="#2563eb"/>
+<text x="766.79" y="108" font-family="sans-serif" font-size="11" fill="#0f172a">29.100</text>
+<rect x="235" y="118" width="516.79" height="16" rx="2" fill="#64748b"/>
+<text x="756.79" y="130" font-family="sans-serif" font-size="11" fill="#0f172a">28.548</text>
+<rect x="235" y="140" width="411.09" height="16" rx="2" fill="#b45309"/>
+<text x="651.09" y="152" font-family="sans-serif" font-size="11" fill="#0f172a">22.709</text>
+<text x="24" y="225" font-family="sans-serif" font-size="13" fill="#0f172a">Catalog update</text>
+<rect x="235" y="188" width="218.61" height="16" rx="2" fill="#2563eb"/>
+<text x="458.61" y="200" font-family="sans-serif" font-size="11" fill="#0f172a">12.076</text>
+<rect x="235" y="210" width="225.20" height="16" rx="2" fill="#64748b"/>
+<text x="465.20" y="222" font-family="sans-serif" font-size="11" fill="#0f172a">12.440</text>
+<rect x="235" y="232" width="107.96" height="16" rx="2" fill="#b45309"/>
+<text x="347.96" y="244" font-family="sans-serif" font-size="11" fill="#0f172a">5.964</text>
+</svg>
