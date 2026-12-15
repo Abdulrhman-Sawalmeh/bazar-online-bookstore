@@ -1,5 +1,6 @@
 """REST transport with bounded requests and no automatic write retries."""
 
+import re
 from urllib.parse import quote
 from uuid import uuid4
 
@@ -79,6 +80,8 @@ class Gateway:
         return self.cache_stats()
 
     def purchase(self, item_id, method="POST", key=None):
+        if key is not None and (not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9._-]{1,100}", key)):
+            return {"status": "fail", "reason": "invalid_idempotency_key"}, 400
         if key is None and len(self.settings.order_pool) > 1:
             key = str(uuid4())
         return self._forward(method, f"{self.order.choose()}/purchase/{item_id}", dict, key)
