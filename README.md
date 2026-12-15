@@ -1,6 +1,47 @@
 # Bazar.com — Online Bookstore
 
-> **Lab 2 development branch:** See [Lab 2 deployment and five-container demo](docs/lab2-deployment.md). The original Lab 1 instructions below remain available for baseline verification. The frozen submission is on `lab1-final`.
+Distributed and Operating Systems — Fall 2026
+
+## Lab 2 — Replication, caching and consistency
+
+Lab 2 extends Lab 1 with seven books, two catalog replicas, two order replicas, round-robin routing, a single frontend LRU cache and synchronous server-push invalidation. The original Lab 1 submission is preserved on [lab1-final](https://github.com/Abdulrhman-Sawalmeh/bazar-online-bookstore/tree/lab1-final).
+
+### Run Lab 2
+
+From the repository root with Docker Compose v2:
+
+```sh
+docker compose -f docker-compose.lab2.yml -p bazar-lab2 up --build -d --wait
+docker compose -f docker-compose.lab2.yml -p bazar-lab2 ps
+curl -X POST http://localhost:5101/replica/reconcile
+curl -X POST http://localhost:5103/replica/reconcile
+curl -i http://localhost:5100/info/2
+curl -i http://localhost:5100/info/2
+curl -X POST -H "Idempotency-Key: demo-1" http://localhost:5100/purchase/2
+curl -i http://localhost:5100/info/2
+```
+
+Use curl.exe in Windows PowerShell. See [full deployment guide](docs/lab2-deployment.md). Host ports 5100–5104 are separate from Lab 1.
+
+### Lab 2 submission
+
+- [Design document](docs/lab2-design.md)
+- [Actual program output](docs/lab2-output.txt)
+- [Performance results and plots](docs/performance/results.md)
+- [Raw measurements](docs/performance/raw.csv), [statistical summary](docs/performance/summary.csv), [experiment metadata](docs/performance/metadata.json)
+- [Benchmark methodology](docs/performance/README.md)
+- [Catalog replication](docs/catalog-replication.md), [order replication](docs/order-replication.md), [cache consistency](docs/cache.md)
+- [Verification and code review](docs/lab2-review.md)
+
+The verified implementation passed 125 automated tests, 78 Lab 2 container checks and 17 Lab 1 container checks. All three benchmark configurations passed consistency assertions and produced 960 measured latency samples. Repeated lookup mean latency decreased from 4.526 ms to 1.233 ms with caching (72.8% reduction).
+
+[Regression tests](https://github.com/Abdulrhman-Sawalmeh/bazar-online-bookstore/actions/runs/49605689140) | [Docker verification](https://github.com/Abdulrhman-Sawalmeh/bazar-online-bookstore/actions/runs/49605689304) | [Performance experiments](https://github.com/Abdulrhman-Sawalmeh/bazar-online-bookstore/actions/runs/49605558148)
+
+The protocol requires fixed primaries, persistent databases and one frontend process. No automatic failover or full distributed transaction guarantee is claimed.
+
+---
+
+## Lab 1 baseline instructions
 
 Distributed and Operating Systems — Fall 2026  
 Lab 1: A Multi-tier Online Book Store
