@@ -62,30 +62,45 @@ def mutate(path, item_id, payload, mutation_id=None):
     payload = validate_update(payload)
     if mutation_id is not None and (not isinstance(mutation_id, str) or not 1 <= len(mutation_id) <= 128):
         raise InventoryError("invalid_mutation_id", 400)
+    rejected = None
     with transaction(path) as conn:
         if mutation_id is not None:
             prior = conn.execute("SELECT * FROM catalog_mutations WHERE mutation_id=?", (mutation_id,)).fetchone()
             if prior:
                 if prior["item_id"] != item_id or prior["payload"] != canonical(payload):
                     raise InventoryError("mutation_id_conflict", 409)
-                return json.loads(prior["result"])
+                result = json.loads(prior["result"])
+                if "_rejection" in result:
+                    raise InventoryError(result["_rejection"], result["status"])
+                return result
         row = conn.execute("SELECT * FROM books WHERE id=?", (item_id,)).fetchone()
         if row is None:
-            raise InventoryError("not_found", 404)
-        quantity = row["quantity"] + payload.get("quantity_delta", 0)
-        if quantity < 0:
-            raise InventoryError("out_of_stock", 409)
-        if quantity > MAX_INTEGER:
-            raise InventoryError("quantity_overflow", 400)
-        price = payload.get("price", row["price"])
-        conn.execute("UPDATE books SET quantity=?, price=? WHERE id=?", (quantity, price, item_id))
-        conn.execute("UPDATE replica_meta SET version=version+1 WHERE singleton=1")
-        result = dict(row)
-        result.update(quantity=quantity, price=price)
+            rejected = InventoryError("not_found", 404)
+        else:
+            quantity = row["quantity"] + payload.get("quantity_delta", 0)
+            if quantity < 0:
+                rejected = InventoryError("out_of_stock", 409)
+            elif quantity > MAX_INTEGER:
+                rejected = InventoryError("quantity_overflow", 400)
+        if rejected is not None:
+            if mutation_id is None:
+                raise rejected
+            # Persist definitive rejections as well as successes. A lost rejection
+            # reply must not become a successful purchase after a later restock.
+            result = {"_rejection": rejected.reason, "status": rejected.status}
+        else:
+            price = payload.get("price", row["price"])
+            conn.execute("UPDATE books SET quantity=?, price=? WHERE id=?", (quantity, price, item_id))
+            conn.execute("UPDATE replica_meta SET version=version+1 WHERE singleton=1")
+            result = dict(row)
+            result.update(quantity=quantity, price=price)
         if mutation_id is not None:
             conn.execute("INSERT INTO catalog_mutations VALUES (?, ?, ?, ?)",
                          (mutation_id, item_id, canonical(payload), canonical(result)))
-        return result
+    # Raise only after the rejection record has been committed.
+    if rejected is not None:
+        raise rejected
+    return result
 
 
 def acknowledge(path, version):
