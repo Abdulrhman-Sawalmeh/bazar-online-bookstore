@@ -33,7 +33,7 @@ def test_decrement_request(client, monkeypatch):
 
 @pytest.mark.parametrize("status,reason", [(404, "not_found"), (409, "out_of_stock")])
 def test_definitive_failure(client, monkeypatch, status, reason):
-    response(monkeypatch, status, {})
+    response(monkeypatch, status, {"reason": reason})
     with pytest.raises(CatalogError) as failure:
         client.decrement(2)
     assert failure.value.status == status
@@ -73,3 +73,12 @@ def test_invalid_json_after_write(client, monkeypatch):
         client.decrement(2)
     assert failure.value.uncertain
     assert transport.call_count == 1
+
+
+@pytest.mark.parametrize("body", [{}, [], {"reason": None}, {"reason": []}, {"reason": "mutation_id_conflict"}])
+def test_conflict_without_confirmed_stock_rejection_is_uncertain(client, monkeypatch, body):
+    response(monkeypatch, 409, body)
+    with pytest.raises(CatalogError) as failure:
+        client.decrement(2, mutation_id="order:test")
+    assert failure.value.status == 409
+    assert failure.value.uncertain
