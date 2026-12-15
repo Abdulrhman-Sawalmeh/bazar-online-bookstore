@@ -121,3 +121,11 @@ def test_public_api():
         assert client.post("/purchase/999999999999999999999").status_code == 404
         assert gateway.info.call_count == 1
         assert gateway.purchase.call_count == 2
+
+
+@pytest.mark.parametrize("key", ["", "has space", "invalid/character", "أ", "x"*101])
+def test_invalid_purchase_key_is_not_forwarded(gateway, monkeypatch, key):
+    transport = Mock()
+    monkeypatch.setattr(requests, "request", transport)
+    assert gateway.purchase(2, key=key) == ({"status": "fail", "reason": "invalid_idempotency_key"}, 400)
+    transport.assert_not_called()
