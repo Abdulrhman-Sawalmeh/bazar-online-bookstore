@@ -1,5 +1,6 @@
 """Durable write-fence metadata; book values remain exclusively in memory."""
 
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 from threading import RLock
@@ -11,7 +12,7 @@ class FenceRegistry:
         self.cache = cache
         self.lock = RLock()
         Path(self.path).parent.mkdir(parents=True, exist_ok=True)
-        with self._connect() as conn:
+        with closing(self._connect()) as conn, conn:
             conn.execute("""CREATE TABLE IF NOT EXISTS fences (
                 token TEXT PRIMARY KEY, item_id INTEGER NOT NULL,
                 active INTEGER NOT NULL CHECK(active IN (0,1))
@@ -26,7 +27,7 @@ class FenceRegistry:
     def change(self, item_id, token, begin):
         """Persist before acknowledgement; ended tokens cannot be reopened."""
         with self.lock:
-            with self._connect() as conn:
+            with closing(self._connect()) as conn, conn:
                 row = conn.execute("SELECT item_id,active FROM fences WHERE token=?", (token,)).fetchone()
                 if row and row[0] != item_id:
                     raise ValueError("fence_token_conflict")
