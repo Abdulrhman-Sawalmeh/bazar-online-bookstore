@@ -30,8 +30,8 @@ The original job logs and uploaded artifacts are available from those runs. Thes
 | Replica synchronization using REST | Fixed-primary versioned snapshots |
 | Concurrent access and recovery | HTTP and container acceptance tests |
 | Docker packaging (optional) | Implemented and verified |
-| Query/buy latency with and without cache; consistency overhead; following cache miss | **Pending performance experiments** |
-| Tables/plots and final submission documents/output | **Pending final packaging** |
+| Query/buy latency with and without cache; consistency overhead; following cache miss | [Completed — 960 measured samples](performance/results.md) |
+| Tables/plots and final submission documents/output | [Design](lab2-design.md), [output](lab2-output.txt), [results and plots](performance/results.md) |
 
 The assignment does not specify categories for the three new books; the implementation assigns two to existing topics and one to a spring topic. Prices and quantities are sample values.
 
@@ -39,4 +39,4 @@ The assignment does not specify categories for the three new books; the implemen
 
 The system assumes one process per replica, a fixed primary and trusted service-network access. No automatic leader election or multi-frontend coherence is provided. It may reject operations during partitions rather than serve known stale data. Order and inventory databases are separate transactions; an unresolved pending order requires a retry using the same idempotency key. A lost primary or fence volume is not a supported recovery case. Cached results from a read overlapping a write may reflect the pre-write state but cannot refill the cache after invalidation. No unconditional exactly-once or distributed-transaction guarantee is claimed.
 
-The next phase must collect real timing samples, compare cache-enabled and disabled configurations, measure consistency overhead and post-invalidation cache misses, and publish results in docs. No performance results are invented or inferred from the acceptance suite.
+Final verification at commit `94d9c8dc4bce26c9109a1ae2173b7ae6f95181b3`: [125 pytest cases and 17 Lab 1 checks passed](https://github.com/Abdulrhman-Sawalmeh/bazar-online-bookstore/actions/runs/49605689140), and [78 Lab 2 container checks passed](https://github.com/Abdulrhman-Sawalmeh/bazar-online-bookstore/actions/runs/49605689304). The independent [benchmark workflow](https://github.com/Abdulrhman-Sawalmeh/bazar-online-bookstore/actions/runs/49605558148) passed all three configurations and produced 960 actual HTTP timing samples. See [performance results](performance/results.md), [final design](lab2-design.md), and [recorded runtime output](lab2-output.txt).
