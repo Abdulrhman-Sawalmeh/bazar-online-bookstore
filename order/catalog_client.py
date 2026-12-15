@@ -32,10 +32,12 @@ class CatalogClient:
             raise CatalogError("not_found", 404)
         if response.status_code == 409:
             try:
-                reason = response.json().get("reason", "out_of_stock")
+                reason = response.json().get("reason", "catalog_conflict")
             except (ValueError, AttributeError):
                 reason = "catalog_conflict"
-            raise CatalogError(reason, 409, uncertain=reason != "out_of_stock")
+            if not isinstance(reason, str) or not reason:
+                reason = "catalog_conflict"
+            raise CatalogError(reason, 409, uncertain=writing and reason != "out_of_stock")
         if response.status_code != 200:
             raise CatalogError("catalog_error", 502, uncertain=writing)
         try:
